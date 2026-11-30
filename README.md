@@ -89,6 +89,10 @@ o título (`.title`) e a descrição (`.sub`). Selo opcional:
 `<span class="tag">Cupom no link</span>`. A busca e o menu "⋮" (copiar,
 WhatsApp, compartilhar) funcionam sozinhos para qualquer botão novo.
 
+O fundo é um buraco negro roxo animado em WebGL (script no fim de
+`flamelinks/index.html`). Tamanho e posição ficam na função `size()`; sem
+WebGL ou com "reduzir movimento" ligado, aparece uma versão parada.
+
 ---
 
 ## Performance
