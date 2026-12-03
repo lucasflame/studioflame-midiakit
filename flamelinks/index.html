@@ -207,7 +207,9 @@ svg{display:block}
   color:#fff;font-weight:800;font-size:16px;letter-spacing:-.03em;overflow:hidden;
 }
 .thumb svg{width:24px;height:24px}
-.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb{position:relative}
+.thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
 .link-text{flex:1;min-width:0;text-align:center}
 .title{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .sub{display:block;margin-top:3px;font-size:13px;color:var(--text-2);line-height:1.3}
@@ -401,7 +403,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="unicornio anonimo canal dark youtube sem aparecer video ia unicut">
           <a class="link-main" href="https://unicornioanonimo.com.br/?utm_source=instagram&amp;utm_medium=lucasflame.ai&amp;utm_campaign=black_influenciadores" rel="noopener">
-            <span class="thumb" style="--c1:#ff5fd2;--c2:#7c3aed">UA</span>
+            <span class="thumb"><img src="/flamelinks/logos/unicornio-anonimo.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Unicórnio Anônimo</span><span class="sub">Vídeos de até 10 minutos pro YouTube, com IA</span><span class="tag">Canal sem aparecer</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Unicórnio Anônimo"><svg><use href="#i-more"/></svg></button>
@@ -409,7 +411,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="tripo 3d modelo impressao impressora imagem texto h3.5 convite uu8dob creditos">
           <a class="link-main" href="https://studio.tripo3d.ai/home?invite_code=UU8DOB&amp;utm_source=Instagram&amp;utm_medium=kol&amp;utm_campaign=kol_lucasflame.ai" rel="noopener">
-            <span class="thumb" style="--c1:#ffe14d;--c2:#f2b705;color:#141414">T</span>
+            <span class="thumb"><img src="/flamelinks/logos/tripo.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Tripo 3D</span><span class="sub">Modelos 3D com IA a partir de texto ou imagem</span><span class="tag">Código UU8DOB · 500 créditos</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Tripo 3D"><svg><use href="#i-more"/></svg></button>
@@ -417,7 +419,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="pixverse video ia anuncios codex chatgpt plugin codigo lucasflame">
           <a class="link-main" href="https://pixverse.onelink.me/0gRx/LUCASFLAME" rel="noopener">
-            <span class="thumb" style="--c1:#b45cff;--c2:#5b21d6">PV</span>
+            <span class="thumb"><img src="/flamelinks/logos/pixverse.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">PixVerse</span><span class="sub">Vídeos e anúncios com IA, direto no Codex</span><span class="tag">Código LUCASFLAME · 20% OFF</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar PixVerse"><svg><use href="#i-more"/></svg></button>
@@ -425,7 +427,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="gvgmall wps office pro planilha pdf documentos cupom lfai">
           <a class="link-main" href="https://www.gvgmall.com/gvg/LFWPS" rel="noopener">
-            <span class="thumb" style="--c1:#ff4b4b;--c2:#c40024">W</span>
+            <span class="thumb"><img src="/flamelinks/logos/wps-office.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">WPS Office Pro · GVGmall</span><span class="sub">Plano de 1 ano por R$ 208,31 com o cupom</span><span class="tag">Cupom LFAI · 10% OFF</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar WPS Office Pro"><svg><use href="#i-more"/></svg></button>
@@ -433,7 +435,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="gvgmall ccleaner limpeza pc otimizar cupom lfai">
           <a class="link-main" href="https://www.gvgmall.com/gvg/LFCC" rel="noopener">
-            <span class="thumb" style="--c1:#3fb6ff;--c2:#1158c7">CC</span>
+            <span class="thumb"><img src="/flamelinks/logos/ccleaner.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">CCleaner Professional · GVGmall</span><span class="sub">1 PC, 1 ano por R$ 70,79 com o cupom</span><span class="tag">Cupom LFAI · 10% OFF</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar CCleaner Professional"><svg><use href="#i-more"/></svg></button>
@@ -441,7 +443,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="99 comida delivery lanche cupom pubg ifood">
           <a class="link-main" href="https://oia.99app.com/dlp9/cY3srh?area=BR" rel="noopener">
-            <span class="thumb" style="--c1:#ffd400;--c2:#ffaa00;color:#141414">99</span>
+            <span class="thumb"><img src="/flamelinks/logos/99food.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">99Food</span><span class="sub">70% OFF pra novos usuários</span><span class="tag">Cupom 99FOME96</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar 99Food"><svg><use href="#i-more"/></svg></button>
@@ -449,7 +451,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link">
           <a class="link-main" href="http://www.kooko.ai/?fr=lucasflame.ai" rel="noopener">
-            <span class="thumb" style="--c1:#ff8a5b;--c2:#ff3d8b">K</span>
+            <span class="thumb"><img src="/flamelinks/logos/kooko.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Kooko AI</span><span class="sub">Assistente de IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Kooko AI"><svg><use href="#i-more"/></svg></button>
@@ -457,7 +459,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="dreamina seedance edicao">
           <a class="link-main" href="http://capcut.com/tools/dreamina-seedance-2-0-desktop?download_channel=capcutpc_kol&amp;utm_medium=social&amp;utm_source=instagram&amp;utm_campaign=lucasflame.ai&amp;utm_content=pc_seedance_25" rel="noopener">
-            <span class="thumb" style="--c1:#3a3a3a;--c2:#050505">CC</span>
+            <span class="thumb"><img src="/flamelinks/logos/capcut.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">CapCut</span><span class="sub">Editor de vídeos com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar CapCut"><svg><use href="#i-more"/></svg></button>
@@ -465,7 +467,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="edicao wondershare">
           <a class="link-main" href="https://filmora.go.link/fKD5B" rel="noopener">
-            <span class="thumb" style="--c1:#14e0b0;--c2:#0a7cff">F</span>
+            <span class="thumb"><img src="/flamelinks/logos/filmora.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Filmora</span><span class="sub">Editor de vídeos com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Filmora"><svg><use href="#i-more"/></svg></button>
@@ -473,7 +475,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link">
           <a class="link-main" href="https://runway.com/" rel="noopener">
-            <span class="thumb" style="--c1:#4b4b55;--c2:#141418">R</span>
+            <span class="thumb"><img src="/flamelinks/logos/runway.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Runway</span><span class="sub">Crie vídeos ultra realistas</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Runway"><svg><use href="#i-more"/></svg></button>
@@ -481,7 +483,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="musica clipe">
           <a class="link-main" href="https://bit.ly/lucasflameaifreebeatig" rel="noopener">
-            <span class="thumb" style="--c1:#ff4d8d;--c2:#7c3aed">FB</span>
+            <span class="thumb"><img src="/flamelinks/logos/freebeat.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Freebeat</span><span class="sub">Vídeos musicais com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Freebeat"><svg><use href="#i-more"/></svg></button>
@@ -489,7 +491,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="musica clipe">
           <a class="link-main" href="https://s.starii.com/32YjYv" rel="noopener">
-            <span class="thumb" style="--c1:#ffb020;--c2:#ff4d6d">MV</span>
+            <span class="thumb"><img src="/flamelinks/logos/mvland.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Mvland</span><span class="sub">Videoclipes com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Mvland"><svg><use href="#i-more"/></svg></button>
@@ -497,7 +499,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="dommo domo anime">
           <a class="link-main" href="https://domoai.app/?via=fee32b" rel="noopener">
-            <span class="thumb" style="--c1:#6e8bff;--c2:#a855f7">D</span>
+            <span class="thumb"><img src="/flamelinks/logos/domoai.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">DomoAI</span><span class="sub">Vídeos infinitos de IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar DomoAI"><svg><use href="#i-more"/></svg></button>
@@ -505,7 +507,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="voz dublagem audio">
           <a class="link-main" href="https://dubbingai.io/" rel="noopener">
-            <span class="thumb" style="--c1:#22d3ee;--c2:#3b5bfd">DB</span>
+            <span class="thumb"><img src="/flamelinks/logos/dubbing-ai.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Dubbing AI</span><span class="sub">Vozes com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Dubbing AI"><svg><use href="#i-more"/></svg></button>
@@ -513,7 +515,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link">
           <a class="link-main" href="https://vmake.ai/pt/workspace?utm_source=ins&amp;utm_medium=kocl&amp;utm_campaign=VM_Web_ins_PT_bt_d3_lucasflameai" rel="noopener">
-            <span class="thumb" style="--c1:#a78bfa;--c2:#ec4899">V</span>
+            <span class="thumb"><img src="/flamelinks/logos/vmake.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Vmake</span><span class="sub">Vídeos insanos com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Vmake"><svg><use href="#i-more"/></svg></button>
@@ -521,7 +523,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="dinheiro financas whatsapp">
           <a class="link-main" href="http://jota.ai/convite/lucasmiranda" rel="noopener">
-            <span class="thumb" style="--c1:#34d399;--c2:#047857">J</span>
+            <span class="thumb"><img src="/flamelinks/logos/jota.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Jota</span><span class="sub">Agente financeiro de IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Jota"><svg><use href="#i-more"/></svg></button>
@@ -529,7 +531,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="agente">
           <a class="link-main" href="https://www.oreateai.com/home/index?fr=lucasflame.ai" rel="noopener">
-            <span class="thumb" style="--c1:#fbbf24;--c2:#ef4444">O</span>
+            <span class="thumb"><img src="/flamelinks/logos/oreate.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Oreate AI</span><span class="sub">Super agente de IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Oreate AI"><svg><use href="#i-more"/></svg></button>
@@ -537,7 +539,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="seedance video canvas">
           <a class="link-main" href="https://www.buzzy.now/?utm_source=instagram&amp;utm_medium=influencer&amp;utm_campaign=lucasflameai_0731&amp;utm_content=description_link&amp;utm_term=ai_canvas" rel="noopener">
-            <span class="thumb" style="--c1:#fde047;--c2:#f97316">B</span>
+            <span class="thumb"><img src="/flamelinks/logos/buzzy.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Buzzy AI</span><span class="sub">Vídeos com Seedance 2.5</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Buzzy AI"><svg><use href="#i-more"/></svg></button>
@@ -545,7 +547,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="codigo programar">
           <a class="link-main" href="https://www.kimi.com/?utm_campaign=TR_c8zgMfiV&amp;utm_content=&amp;utm_medium=Instagram&amp;utm_source=CH_pzQ7f4g6&amp;utm_term=" rel="noopener">
-            <span class="thumb" style="--c1:#2b3445;--c2:#0b0f17">Ki</span>
+            <span class="thumb"><img src="/flamelinks/logos/kimi.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Kimi</span><span class="sub">Criação de código com IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Kimi"><svg><use href="#i-more"/></svg></button>
@@ -553,7 +555,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="opusclip cortes clipes">
           <a class="link-main" href="https://clip.opus.pro/dashboard?coupon_code=EXTRACONTENT50" rel="noopener">
-            <span class="thumb" style="--c1:#c084fc;--c2:#5b5bf0">OP</span>
+            <span class="thumb"><img src="/flamelinks/logos/opus.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Opus Pro</span><span class="sub">Cortes virais com IA</span><span class="tag">Cupom no link</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Opus Pro"><svg><use href="#i-more"/></svg></button>
@@ -561,7 +563,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="catalogo loja vendas whatsapp">
           <a class="link-main" href="https://site.catalozap.com.br/?ref=UHEE" rel="noopener">
-            <span class="thumb" style="--c1:#4ade80;--c2:#15803d">CZ</span>
+            <span class="thumb"><img src="/flamelinks/logos/catalozap.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Catalozap</span><span class="sub">Catálogos para WhatsApp</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Catalozap"><svg><use href="#i-more"/></svg></button>
@@ -569,7 +571,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="seedance template app iphone">
           <a class="link-main" href="https://apps.apple.com/us/app/creati-gen-ai-content-creator/id6478513085" rel="noopener">
-            <span class="thumb" style="--c1:#f472b6;--c2:#8b5cf6">C</span>
+            <span class="thumb"><img src="/flamelinks/logos/creati.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Creati</span><span class="sub">Templates incríveis com Seedance 2.0</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Creati"><svg><use href="#i-more"/></svg></button>
@@ -577,7 +579,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="codigo app agente">
           <a class="link-main" href="https://replit.com/refer/lucasmmirandas" rel="noopener">
-            <span class="thumb" style="--c1:#ff8a1f;--c2:#e5470b">R</span>
+            <span class="thumb"><img src="/flamelinks/logos/replit.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Replit</span><span class="sub">Crie uma equipe de IA</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Replit"><svg><use href="#i-more"/></svg></button>
@@ -585,7 +587,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="vendas whatsapp automacao">
           <a class="link-main" href="https://dealism.ai/?utm_source=social+media&amp;utm_medium=lucasflame.ai&amp;utm_campaign=betauser&amp;utm_id=0049" rel="noopener">
-            <span class="thumb" style="--c1:#60a5fa;--c2:#1d4ed8">D</span>
+            <span class="thumb"><img src="/flamelinks/logos/dealism.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Dealism</span><span class="sub">Automatize suas vendas no WhatsApp</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Dealism"><svg><use href="#i-more"/></svg></button>
@@ -593,7 +595,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link" data-kw="automacao direct instagram dm">
           <a class="link-main" href="https://manychat.com/pt/creators?utm_source=influencer&amp;utm_medium=Brazil&amp;utm_campaign=lucasflame&amp;utm_content=IG" rel="noopener">
-            <span class="thumb" style="--c1:#3a3f4b;--c2:#0b0d12">M</span>
+            <span class="thumb"><img src="/flamelinks/logos/manychat.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Manychat</span><span class="sub">Automação de Direct no Instagram</span><span class="tag">30 dias PRO grátis</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Manychat"><svg><use href="#i-more"/></svg></button>
@@ -640,7 +642,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link">
           <a class="link-main" href="https://exame.com/negocios/como-um-criador-transformou-design-em-um-negocio-digital-de-cinco-digitos/" rel="noopener">
-            <span class="thumb" style="--c1:#e11d48;--c2:#7f1d1d"><svg><use href="#i-news"/></svg></span>
+            <span class="thumb"><img src="/flamelinks/logos/exame.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Entrevista na Exame</span><span class="sub">Como transformei design em um negócio digital</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Entrevista na Exame"><svg><use href="#i-more"/></svg></button>
@@ -663,7 +665,7 @@ dialog.sheet::backdrop{background:rgba(5,2,12,.62);-webkit-backdrop-filter:blur(
 
         <div class="link">
           <a class="link-main" href="https://www.youtube.com/watch?v=918eYorRUsU&amp;t=2290s" rel="noopener">
-            <span class="thumb" style="--c1:#38bdf8;--c2:#6d28d9"><svg><use href="#i-mic"/></svg></span>
+            <span class="thumb"><img src="/flamelinks/logos/refatorando.webp" alt="" width="50" height="50" loading="lazy" decoding="async"></span>
             <span class="link-text"><span class="title">Refatorando Podcast</span><span class="sub">Episódio completo no YouTube</span></span>
           </a>
           <button class="more" type="button" aria-label="Compartilhar Refatorando Podcast"><svg><use href="#i-more"/></svg></button>

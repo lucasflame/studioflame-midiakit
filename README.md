@@ -84,8 +84,11 @@ git push
 
 `studioflame.com.br/flamelinks` é o link tree próprio (substitui o entr.ai).
 Cada botão em `flamelinks/index.html` é um bloco `<div class="link"> … </div>`:
-copie um bloco, troque o `href`, as cores `--c1`/`--c2`, as letras da miniatura,
-o título (`.title`) e a descrição (`.sub`). Selo opcional:
+copie um bloco, troque o `href`, o logo da miniatura, o título (`.title`) e a
+descrição (`.sub`). Logo: um quadrado de 160×160 px em `.webp` dentro de
+`flamelinks/logos/` (de preferência o ícone do app na App Store; se a marca não
+tem app, o ícone do site). Sem logo, a miniatura aceita letras com as cores
+`--c1`/`--c2`. Selo opcional:
 `<span class="tag">Cupom no link</span>`. A busca e o menu "⋮" (copiar,
 WhatsApp, compartilhar) funcionam sozinhos para qualquer botão novo.
 
