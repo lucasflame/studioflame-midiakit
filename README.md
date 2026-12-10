@@ -72,7 +72,7 @@ git push
 | Seguidores TikTok | `137k` |
 | Total agregado | `+813k` |
 | Contas alcançadas | `5,2M` |
-| Preço Starter | `500` |
+| Preço Starter | `880` |
 | Preço Pro | `1.480` |
 | Preço Ultra | `1.880` |
 | Garantia de views | `50.000` |
