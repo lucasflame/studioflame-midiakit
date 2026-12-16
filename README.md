@@ -68,9 +68,9 @@ git push
 
 | Item | Onde encontrar (Ctrl+F) |
 |---|---|
-| Seguidores Instagram | `507k` |
-| Seguidores TikTok | `137k` |
-| Total agregado | `+813k` |
+| Seguidores Instagram | `596k` |
+| Seguidores TikTok | `147k` |
+| Total agregado | `+1,2M` |
 | Contas alcançadas | `5,2M` |
 | Preço Starter | `880` |
 | Preço Pro | `1.480` |
