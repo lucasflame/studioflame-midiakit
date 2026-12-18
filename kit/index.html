@@ -185,6 +185,9 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 .btile.on .shade{opacity:0}
 .btile.on .lg{opacity:0;transform:scale(.85)}
 .btile .im{cursor:pointer}
+.btile .snd{position:absolute;right:10px;bottom:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.92) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='%230d0d0d'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E");transition:transform .3s,background-color .3s}
+.btile .snd:hover{transform:scale(1.08)}
+.btile.loud .snd{background-color:var(--acc2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='%23fff'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
 .btile .t a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
 .btile .t a:hover{border-color:currentColor}
 .btile .im:after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none;z-index:2}
@@ -636,17 +639,30 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
   ];
   const brow = $('#brow');
   brands.forEach(([f, n, code, v], i) => {
-    brow.insertAdjacentHTML('beforeend', `<div class="btile"><div class="im"><img class="cv" loading="lazy" src="publis/${f}.webp" alt="Publi ${n} — Reel de @lucasflame.ai"><video muted playsinline loop preload="none" data-src="publis/${f}.mp4"></video><div class="shade"></div><img class="lg" loading="lazy" src="publis/logos/${f}.webp" alt="${n}"><span class="pb">▶ Publi</span>${v ? `<span class="vw">${v} views</span>` : ''}</div><div class="t lbl"><a href="https://www.instagram.com/lucasflame.ai/reel/${code}/" target="_blank" rel="noopener" title="Ver a publi de ${n} no Instagram"><b>${n}</b> ↗</a><span>${String(i+1).padStart(2,'0')}</span></div></div>`);
+    brow.insertAdjacentHTML('beforeend', `<div class="btile"><div class="im"><img class="cv" loading="lazy" src="publis/${f}.webp" alt="Publi ${n} — Reel de @lucasflame.ai"><video muted playsinline loop preload="none" data-src="publis/${f}.mp4"></video><div class="shade"></div><img class="lg" loading="lazy" src="publis/logos/${f}.webp" alt="${n}"><span class="pb">▶ Publi</span>${v ? `<span class="vw">${v} views</span>` : ''}<button class="snd" type="button" aria-label="Ativar som" aria-pressed="false"></button></div><div class="t lbl"><a href="https://www.instagram.com/lucasflame.ai/reel/${code}/" target="_blank" rel="noopener" title="Ver a publi de ${n} no Instagram"><b>${n}</b> ↗</a><span>${String(i+1).padStart(2,'0')}</span></div></div>`);
   });
   // logo over the darkened cover; on hover (or tap on touch screens) the logo fades out and the muted Reel plays in place
   const playT = (t, on) => {
     const vd = t.querySelector('video');
-    if (on) { if (!vd.src) vd.src = vd.dataset.src; vd.muted = true; t.classList.add('on'); vd.play().catch(() => {}); }
+    if (on) { if (!vd.src) vd.src = vd.dataset.src; vd.muted = !t.classList.contains('loud'); t.classList.add('on'); vd.play().catch(() => {}); }
     else { t.classList.remove('on'); vd.pause(); }
+  };
+  // sound button: starts off; turning it on plays this card with audio and mutes every other card
+  const setLoud = (t, loud) => {
+    const b = t.querySelector('.snd'), vd = t.querySelector('video');
+    t.classList.toggle('loud', loud); vd.muted = !loud;
+    b.setAttribute('aria-pressed', loud); b.setAttribute('aria-label', loud ? 'Desativar som' : 'Ativar som');
   };
   $$('.btile').forEach(t => {
     t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') playT(t, true); });
     t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') playT(t, false); });
+    t.querySelector('.snd').addEventListener('click', e => {
+      e.stopPropagation();
+      const loud = !t.classList.contains('loud');
+      if (loud) $$('.btile.loud').forEach(o => o !== t && setLoud(o, false));
+      setLoud(t, loud);
+      if (loud && !t.classList.contains('on')) playT(t, true);
+    });
     t.querySelector('.im').addEventListener('click', e => { if (matchMedia('(hover:none)').matches) { const on = !t.classList.contains('on'); $$('.btile.on').forEach(o => playT(o, false)); playT(t, on); } });
   });
 
