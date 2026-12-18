@@ -177,12 +177,20 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 .brow{display:flex;gap:14px;will-change:transform;width:max-content}
 .btile{width:clamp(160px,14vw,230px);flex:none;color:inherit;text-decoration:none}
 .btile .im{aspect-ratio:9/16;background:var(--tile);border-radius:8px;overflow:hidden;position:relative}
-.btile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.btile .im:after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
-.btile .pb,.btile .vw{position:absolute;z-index:1;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.btile .im>.cv,.btile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.btile video{opacity:0;transition:opacity .35s}
+.btile .shade{position:absolute;inset:0;background:rgba(10,8,14,.62);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);transition:opacity .4s;z-index:1}
+.btile .lg{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;translate:-50% -50%;border-radius:22%;object-fit:cover;z-index:2;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.btile.on video{opacity:1}
+.btile.on .shade{opacity:0}
+.btile.on .lg{opacity:0;transform:scale(.85)}
+.btile .im{cursor:pointer}
+.btile .t a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.btile .t a:hover{border-color:currentColor}
+.btile .im:after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none;z-index:2}
+.btile .pb,.btile .vw{position:absolute;z-index:3;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 .btile .pb{top:10px;left:10px;background:rgba(255,255,255,.92);color:var(--ink);padding:5px 9px;border-radius:99px}
 .btile .vw{left:10px;bottom:10px;color:#fff}
-.btile:hover img{transform:scale(1.06)}
 .btile .t{display:flex;justify-content:space-between;margin-top:10px}
 .btile .t span:last-child{color:var(--mute)}
 .bprog{height:1px;background:var(--line);margin-top:30px;position:relative}
@@ -628,7 +636,18 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
   ];
   const brow = $('#brow');
   brands.forEach(([f, n, code, v], i) => {
-    brow.insertAdjacentHTML('beforeend', `<a class="btile" href="https://www.instagram.com/lucasflame.ai/reel/${code}/" target="_blank" rel="noopener" aria-label="Ver a publi de ${n} no Instagram"><div class="im"><img loading="lazy" src="publis/${f}.webp" alt="Publi ${n} — Reel de @lucasflame.ai"><span class="pb">▶ Publi</span>${v ? `<span class="vw">${v} views</span>` : ''}</div><div class="t lbl"><span><b>${n}</b></span><span>${String(i+1).padStart(2,'0')}</span></div></a>`);
+    brow.insertAdjacentHTML('beforeend', `<div class="btile"><div class="im"><img class="cv" loading="lazy" src="publis/${f}.webp" alt="Publi ${n} — Reel de @lucasflame.ai"><video muted playsinline loop preload="none" data-src="publis/${f}.mp4"></video><div class="shade"></div><img class="lg" loading="lazy" src="publis/logos/${f}.webp" alt="${n}"><span class="pb">▶ Publi</span>${v ? `<span class="vw">${v} views</span>` : ''}</div><div class="t lbl"><a href="https://www.instagram.com/lucasflame.ai/reel/${code}/" target="_blank" rel="noopener" title="Ver a publi de ${n} no Instagram"><b>${n}</b> ↗</a><span>${String(i+1).padStart(2,'0')}</span></div></div>`);
+  });
+  // logo over the darkened cover; on hover (or tap on touch screens) the logo fades out and the muted Reel plays in place
+  const playT = (t, on) => {
+    const vd = t.querySelector('video');
+    if (on) { if (!vd.src) vd.src = vd.dataset.src; vd.muted = true; t.classList.add('on'); vd.play().catch(() => {}); }
+    else { t.classList.remove('on'); vd.pause(); }
+  };
+  $$('.btile').forEach(t => {
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') playT(t, true); });
+    t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') playT(t, false); });
+    t.querySelector('.im').addEventListener('click', e => { if (matchMedia('(hover:none)').matches) { const on = !t.classList.contains('on'); $$('.btile.on').forEach(o => playT(o, false)); playT(t, on); } });
   });
 
   /* ---------- menu ---------- */
