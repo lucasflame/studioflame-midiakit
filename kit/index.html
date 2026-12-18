@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Flame® — Mídia Kit 2026</title>
+<meta name="description" content="Mídia kit do Lucas Flame: 1,2M+ seguidores em 6 redes, 50.000 views garantidas por vídeo e mais de 150 marcas alavancadas.">
+<meta property="og:title" content="Lucas Flame® — Mídia Kit 2026">
+<meta property="og:description" content="1,2M+ seguidores em 6 redes. 50.000 views garantidas por vídeo.">
+<meta property="og:image" content="https://studioflame.com.br/og-cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="lucas.webp">
+<style>
+:root{
+  --bg:#ECEAE5;
+  --sheet:#F5F4F0;
+  --ink:#0D0D0D;
+  --mute:#6E6C67;
+  --line:rgba(13,13,13,.14);
+  --tile:#D8D6D0;
+  --acc:#9B1FE8;
+  --acc2:#E0148C;
+  --f:"Archivo",system-ui,sans-serif;
+  --pad:clamp(18px,2.6vw,44px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--bg)}
+
+/* ---------- tiny type ---------- */
+.lbl{font-size:11px;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.lbl b{font-weight:800}
+.idx{font-size:11px;letter-spacing:.3em;color:var(--mute)}
+.wide{font-variation-settings:"wdth" 125;font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+
+/* ---------- pills ---------- */
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 6px 0 18px;border-radius:99px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:background .3s,color .3s,transform .3s}
+.pill i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:10px}
+.pill:hover{background:var(--ink);color:#fff}
+.pill:hover i{background:#fff;color:var(--ink)}
+.pill.dark{background:var(--ink);color:#fff;padding:0 22px}
+.pill.dark:hover{background:var(--acc)}
+.round{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);display:grid;place-items:center}
+.round span,.round span:before{display:block;width:13px;height:1.5px;background:var(--ink);position:relative;transition:transform .35s}
+.round span:before{content:"";position:absolute;top:4px}
+.round span{transform:translateY(-2px)}
+.menu-open .round span{transform:translateY(0) rotate(45deg)}
+.menu-open .round span:before{transform:translateY(-4px) rotate(-90deg)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:var(--pad) var(--pad) 0;pointer-events:none}
+.hdr>*{pointer-events:auto}
+.hdr-l{position:relative;height:40px;display:flex;align-items:center}
+.logo{position:absolute;left:0;height:40px;line-height:40px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;opacity:0;transform:translateY(10px);transition:.5s cubic-bezier(.2,.7,.2,1)}
+.logo sup{font-size:.5em;font-weight:500}
+.scrolled .logo{opacity:1;transform:none}
+.scrolled .hdr-l .pill{opacity:0;transform:translateY(-10px);pointer-events:none}
+.hdr-l .pill{transition:.5s cubic-bezier(.2,.7,.2,1)}
+.hdr-c{position:absolute;left:50%;transform:translateX(-50%);transition:opacity .4s}
+.scrolled .hdr-c{opacity:0}
+.hdr-r{display:flex;gap:8px}
+
+/* ---------- menu overlay ---------- */
+.menu{position:fixed;inset:0;z-index:40;background:var(--ink);color:#fff;clip-path:circle(0% at calc(100% - 64px) 64px);transition:clip-path .8s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad)}
+.menu-open .menu{clip-path:circle(150% at calc(100% - 64px) 64px)}
+.menu-open .hdr .pill,.menu-open .hdr .round{background:rgba(255,255,255,.12);color:#fff}
+.menu-open .round span,.menu-open .round span:before{background:#fff}
+.menu-open .logo{color:#fff}
+.menu nav a{display:flex;align-items:baseline;gap:18px;font-variation-settings:"wdth" 125;font-weight:850;text-transform:uppercase;font-size:clamp(38px,7vw,104px);line-height:.98;letter-spacing:-.02em;border-top:1px solid rgba(255,255,255,.14);padding:8px 0;transition:color .3s,padding .4s}
+.menu nav a small{font-size:11px;font-weight:500;letter-spacing:.3em;opacity:.5;font-variation-settings:"wdth" 100}
+.menu nav a:hover{color:var(--acc);padding-left:16px}
+.menu-foot{display:flex;justify-content:space-between;margin-top:28px;opacity:.6}
+
+/* =========================================================
+   HERO (sticky, scroll-scrubbed)
+   ========================================================= */
+.hero{position:relative;height:270vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.title{position:absolute;left:0;right:0;top:clamp(76px,11vh,120px);display:flex;justify-content:center;gap:.28em;font-variation-settings:"wdth" 125;font-weight:850;font-size:clamp(52px,9.4vw,190px);line-height:.86;letter-spacing:-.01em;white-space:nowrap;z-index:1}
+.title .w{display:inline-block;will-change:transform}
+.title sup{font-size:.24em;font-weight:600;font-variation-settings:"wdth" 100;vertical-align:2.15em;margin-left:.08em;letter-spacing:0;color:var(--acc2)}
+.title .ch{display:inline-block;transform:translateY(105%)}
+.title .mask{display:inline-block;overflow:hidden;padding-bottom:.05em;vertical-align:top}
+.photo{display:none;position:absolute;left:50%;bottom:0;height:min(90vh,138vw);aspect-ratio:984/1436;transform-origin:50% 0;z-index:2;will-change:transform;perspective:1200px;translate:-50% 0}
+.photo .tilt{width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.photo img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14%);mask-image:linear-gradient(to left,transparent 0,#000 14%);opacity:0;transform:translateY(60px) scale(1.04)}
+.glow{display:none;position:absolute;left:50%;top:58%;width:62vh;height:62vh;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(155,31,232,.28),rgba(224,20,140,.12) 45%,transparent 70%);filter:blur(30px);z-index:0;opacity:0}
+.side{position:absolute;z-index:3;display:flex;gap:clamp(24px,5vw,90px);left:var(--pad);top:calc(clamp(76px,11vh,120px) + clamp(52px,9.4vw,190px) * .86 + 34px)}
+.code{position:absolute;z-index:3;right:var(--pad);top:62%;display:flex;align-items:center;gap:14px}
+.code .ln{width:52px;height:1px;background:var(--ink);position:relative}
+.code .ln:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+.hbot{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;align-items:center;justify-content:space-between}
+.hbot .mid{position:absolute;left:50%;transform:translateX(-50%)}
+.hbot .ava{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:-.02em;margin-left:8px}
+.dots{display:flex;gap:5px}
+.dots span{width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.35}
+.dots span:first-child{opacity:1}
+.fx{opacity:0;transform:translateY(16px)}
+.scroll-hint{display:flex;align-items:center;gap:10px}
+.scroll-hint em{display:block;width:1px;height:26px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint em:after{content:"";position:absolute;inset:0;background:var(--ink);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* sheet that rises over the hero */
+.sheet{position:absolute;left:0;right:0;top:100%;height:100%;background:var(--sheet);z-index:4;border-radius:28px 28px 0 0;will-change:transform}
+.sheet-in{padding:clamp(36px,8vh,90px) var(--pad) 0 max(40%,calc(var(--pad) + 34vh));display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+.sheet h2{font-size:clamp(44px,5.4vw,104px)}
+.sheet p{max-width:460px;font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:#3c3a37}
+.sheet .bar2{display:flex;gap:6px;margin-top:8px}.sheet .bar2 i{width:26px;height:2px;background:var(--line)}.sheet .bar2 i:first-child{background:var(--ink)}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+.sec{background:var(--sheet);padding:clamp(60px,10vh,140px) var(--pad);position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(36px,6vh,72px)}
+.head h2{font-size:clamp(40px,5.6vw,104px)}
+.head .lbl{max-width:300px;text-align:right;color:var(--mute)}
+.mline{display:block;overflow:hidden;padding-bottom:.04em}
+.mline>span{display:block}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.stat{padding:22px 20px 26px 0;border-right:1px solid var(--line)}
+.stat+.stat{padding-left:20px}
+.stat:last-child{border-right:0}
+.stat .n{font-weight:600;font-size:clamp(52px,6.8vw,132px);letter-spacing:-.05em;line-height:.9;margin:34px 0 14px;font-variant-numeric:tabular-nums}
+.stat .n .u{font-size:.45em;letter-spacing:-.02em;vertical-align:.9em;color:var(--acc)}
+
+/* platforms */
+.plats{margin-top:clamp(60px,10vh,120px)}
+.plat{display:grid;grid-template-columns:70px 1.4fr 1fr 1fr 40px;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);position:relative;overflow:hidden;cursor:default}
+.plat:last-child{border-bottom:1px solid var(--line)}
+.plat:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
+.plat>*{position:relative;z-index:1;transition:color .3s}
+.plat:hover:before{transform:scaleY(1)}
+.plat:hover>*{color:#fff}
+.plat .nm{font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.6vw,46px);letter-spacing:-.02em}
+.plat .num{font-weight:600;font-size:clamp(22px,2.6vw,46px);letter-spacing:-.04em}
+.plat .ar{font-size:20px;justify-self:end;transition:transform .4s}
+.plat:hover .ar{transform:rotate(-45deg)}
+.plat .bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.plat .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0}
+
+/* videos: horizontal pinned */
+.reel{background:var(--ink);color:#fff;overflow:hidden;position:relative}
+.reel-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.reel-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4vh}
+.reel-top h2{font-size:clamp(36px,4.6vw,88px)}
+.reel-top .lbl{color:rgba(255,255,255,.55);text-align:right;max-width:280px}
+.track{display:flex;gap:clamp(14px,1.6vw,26px);will-change:transform;width:max-content}
+.vcard{position:relative;height:62vh;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1d1d1d;flex:none}
+.vcard video,.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.vcard .cap .pill{height:32px;padding:0 14px;background:rgba(255,255,255,.16);color:#fff}
+.vcard:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.6));z-index:1}
+.vcard.intro{aspect-ratio:auto;width:clamp(240px,24vw,380px);background:transparent;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
+.vcard.intro:after{display:none}
+.vcard.intro .big{font-weight:600;font-size:clamp(64px,7vw,130px);letter-spacing:-.05em;line-height:.9}
+.vcard.intro .big span{color:var(--acc)}
+.progress{height:1px;background:rgba(255,255,255,.18);margin-top:4vh;position:relative}
+.progress b{position:absolute;left:0;top:-1px;height:3px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+
+/* brands */
+.brands{overflow:hidden}
+.brow{display:flex;gap:14px;will-change:transform;width:max-content}
+.btile{width:clamp(170px,15vw,250px);flex:none}
+.btile .im{aspect-ratio:4/5;background:var(--tile);border-radius:6px;display:grid;place-items:center;overflow:hidden;position:relative}
+.btile img{width:38%;border-radius:22%;filter:grayscale(1) contrast(1.15);transition:filter .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.btile .im:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.45),transparent 60%)}
+.btile:hover img{filter:none;transform:scale(1.12) rotate(-4deg)}
+.btile .t{display:flex;justify-content:space-between;margin-top:10px}
+.btile .t span:last-child{color:var(--mute)}
+.bprog{height:1px;background:var(--line);margin-top:30px;position:relative}
+.bprog b{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* marquee statement */
+.big-mq{background:var(--sheet);padding:clamp(40px,8vh,100px) 0;overflow:hidden;border-top:1px solid var(--line)}
+.mq{display:flex;white-space:nowrap;font-variation-settings:"wdth" 125;font-weight:900;text-transform:uppercase;font-size:clamp(56px,9vw,170px);letter-spacing:-.03em;line-height:1;will-change:transform}
+.mq span{padding-right:.35em}
+.mq .o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.grad:not(:has(.mline)),.grad .mline>span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grad:not(:has(.mline)){display:inline-block}
+.grad-ch .mask:not(:has(.ch)){background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-ch sup{color:var(--acc2)}
+.grad-ch .ch{background-image:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq .a{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* audience */
+.aud{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,110px)}
+.gender{display:flex;align-items:flex-end;gap:28px;border-top:1px solid var(--ink);padding-top:22px}
+.gender .n{font-weight:600;font-size:clamp(90px,13vw,240px);letter-spacing:-.06em;line-height:.82}
+.gender .n small{font-size:.35em;vertical-align:1.5em;letter-spacing:-.02em}
+.gender .sub{padding-bottom:12px}
+.split{display:flex;height:10px;border-radius:10px;overflow:hidden;margin:28px 0 10px;background:var(--tile)}
+.split b{background:var(--ink);width:0}
+.split-l{display:flex;justify-content:space-between}
+.ages{border-top:1px solid var(--ink);padding-top:22px}
+.age{display:grid;grid-template-columns:64px 1fr 60px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.age .bar{height:22px;background:var(--tile);border-radius:3px;overflow:hidden}
+.age .bar b{display:block;height:100%;width:0;background:var(--ink)}
+.age.top .bar b{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.age .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.countries{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,7vh,80px)}
+.country{border-top:1px solid var(--line);padding-top:14px}
+.country .v{font-weight:600;font-size:clamp(32px,3.4vw,60px);letter-spacing:-.04em;margin-top:18px}
+
+/* offer (dark) */
+.offer{background:var(--ink);color:#fff;border-radius:28px 28px 0 0;margin-top:-28px;z-index:2}
+.offer .head .lbl{color:rgba(255,255,255,.5)}
+.offer .idx{color:rgba(255,255,255,.45)}
+.ogrid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,90px);align-items:start}
+.price{position:sticky;top:110px;border-radius:22px;padding:clamp(24px,2.6vw,40px);background:linear-gradient(150deg,#1b1320,#120d16);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.price:before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(155,31,232,.55),transparent 65%);filter:blur(20px)}
+.price>*{position:relative}
+.price .from{color:rgba(255,255,255,.45);text-decoration:line-through;margin-top:34px}
+.price .amt{font-weight:600;font-size:clamp(80px,9vw,170px);letter-spacing:-.06em;line-height:.9;margin:6px 0 10px}
+.price .amt small{font-size:.32em;letter-spacing:-.02em;vertical-align:1.6em;margin-right:6px}
+.price .pill.dark{background:#fff;color:var(--ink);margin-top:28px;height:52px;font-size:12px}
+.price .pill.dark:hover{background:var(--acc);color:#fff}
+.price .tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.price .tags span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:7px 12px}
+.items{counter-reset:it}
+.item{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:26px 0;border-top:1px solid rgba(255,255,255,.14)}
+.item:before{counter-increment:it;content:"0" counter(it);font-size:11px;letter-spacing:.2em;color:var(--acc);padding-top:8px}
+.item h3{font-variation-settings:"wdth" 118;font-weight:750;font-size:clamp(20px,1.9vw,30px);letter-spacing:-.015em;line-height:1.1;margin-bottom:8px}
+.item p{color:rgba(255,255,255,.6);line-height:1.55;font-size:15px;max-width:520px}
+.item.hl h3{background:linear-gradient(90deg,#c873ff,#ff5bb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* process */
+.proc{background:var(--ink);color:#fff;padding-top:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;border-top:1px solid rgba(255,255,255,.16)}
+.steps .rail{position:absolute;left:0;top:-1px;height:3px;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transform:scaleX(0)}
+.step{padding:26px 22px 10px 0}
+.step+.step{padding-left:22px;border-left:1px solid rgba(255,255,255,.1)}
+.step .d{color:rgba(255,255,255,.45)}
+.step .k{font-weight:600;font-size:clamp(56px,6vw,110px);letter-spacing:-.05em;line-height:1;margin:30px 0 18px}
+.step h4{font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;font-size:clamp(17px,1.5vw,24px);margin-bottom:10px}
+.step p{color:rgba(255,255,255,.58);font-size:14.5px;line-height:1.55}
+
+/* footer */
+.foot{background:var(--sheet);padding:clamp(60px,10vh,130px) var(--pad) var(--pad);position:relative;overflow:hidden}
+.foot-av{--H:min(84vh,62vw);position:relative;z-index:0;height:calc(var(--H) * .53);margin:clamp(40px,7vh,90px) 0 -4.9vw;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.foot-av canvas{position:absolute;left:50%;top:0;height:var(--H);width:auto;translate:-50% 0;will-change:transform}
+.fgrid{display:grid;grid-template-columns:1.6fr .6fr 1fr;gap:var(--pad);align-items:start;position:relative;z-index:1;padding-top:clamp(40px,7vh,80px)}
+.fgrid h3{font-size:clamp(26px,2.5vw,46px)}
+.fgrid ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.fgrid ul a{font-size:14px;border-bottom:1px solid transparent;transition:border-color .3s}
+.fgrid ul a:hover{border-color:var(--ink)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.giant{font-variation-settings:"wdth" 125;font-weight:850;text-transform:uppercase;font-size:10.4vw;letter-spacing:-.01em;line-height:.8;white-space:nowrap;margin:0 0 0 -.03em;text-align:center;position:relative;z-index:1}
+.giant span{display:inline-block}
+.giant sup{font-size:.24em;vertical-align:2.15em;font-weight:600;font-variation-settings:"wdth" 100;margin-left:.08em;letter-spacing:0}
+.fbar{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:18px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+
+
+/* ---------- walking replica (scroll-driven frame sequence) ---------- */
+.walker{position:fixed;left:0;bottom:0;z-index:4;pointer-events:none;height:min(88vh,64vw);transform-origin:0 100%;opacity:0;will-change:transform,opacity}
+.walker canvas{height:100%;width:auto;display:block;position:relative}
+.walker:before{content:"";position:absolute;left:14%;right:10%;bottom:1.2%;height:3.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);filter:blur(4px)}
+.reel{z-index:5}
+.wz{padding-left:max(40%,calc(var(--pad) + 34vh))}
+.wz .stats{grid-template-columns:1fr 1fr}
+.wz .stat:nth-child(2){border-right:0}
+.wz .stat:nth-child(3){padding-left:0}
+.wz .stat:nth-child(n+3){border-top:1px solid var(--line)}
+.wz .stat .n{font-size:clamp(52px,5.4vw,110px)}
+.wz .plat{grid-template-columns:44px 1.3fr 1fr .7fr 28px}
+@media (max-width:820px){
+  .walker{height:36vh}
+  .wz{padding-left:var(--pad)}
+}
+@media (prefers-reduced-motion:reduce){.walker{display:none}.photo{display:block}}
+
+/* reveal helpers */
+[data-rv]{opacity:0;transform:translateY(40px)}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media (max-width:820px){
+  .hide-m{display:none}
+  .fgrid h3{font-size:24px}
+  .hdr-c,.hbot,.code,.side,.hdr-l .pill{display:none}
+  .title{flex-direction:column;align-items:flex-start;padding-left:var(--pad);font-size:17vw;top:86px;gap:.04em}
+  .title .w:last-child{align-self:flex-end;padding-right:var(--pad)}
+  .side{top:auto;bottom:96px;flex-direction:column;gap:14px;max-width:44vw}
+  .photo{height:72vh;left:auto;right:-12vw;translate:0 0}
+  .glow{left:70%}
+  .sheet-in{padding:28px var(--pad) 0}
+  .head{flex-direction:column;align-items:flex-start}
+  .head .lbl{text-align:left}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .plat{grid-template-columns:44px 1fr auto 24px}
+  .plat .bar{display:none}
+  .plat .ds{display:none}
+  .reel-pin{height:auto;padding:80px 0 70px}
+  .reel-top{padding:0 var(--pad);flex-direction:column;align-items:flex-start;gap:14px}
+  .reel-top .lbl{text-align:left}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding:0 var(--pad);scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .vcard{height:auto;width:68vw;scroll-snap-align:center}
+  .vcard.intro{display:none}
+  .progress{display:none}
+  .aud,.ogrid,.fgrid{grid-template-columns:1fr}
+  .countries{grid-template-columns:1fr 1fr}
+  .price{position:relative;top:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .giant{font-size:10vw}
+  .foot-av{--H:118vw;margin-bottom:-4.7vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero{height:auto}
+  .stage{position:relative}
+  .sheet{position:relative;top:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <div class="hdr-l">
+    <a href="#reel" class="pill">Ver vídeos <i>▶</i></a>
+    <a href="#top" class="logo">Lucas Flame<sup>®</sup></a>
+  </div>
+  <div class="hdr-c lbl" style="font-weight:600">Creator de IA &amp; Tecnologia</div>
+  <div class="hdr-r">
+    <a href="#oferta" class="pill"><span class="hide-m">Aplicar&nbsp;</span>parceria <i>●</i></a>
+    <button class="round" id="menuBtn" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <nav>
+    <a href="#numeros"><small>01</small>Números</a>
+    <a href="#reel"><small>02</small>Vídeos</a>
+    <a href="#marcas"><small>03</small>Marcas</a>
+    <a href="#audiencia"><small>04</small>Audiência</a>
+    <a href="#oferta"><small>05</small>Oferta</a>
+    <a href="#contato"><small>06</small>Contato</a>
+  </nav>
+  <div class="menu-foot lbl"><span>parcerias@studioflame.com.br</span><span>@lucasflame</span></div>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="stage">
+    <div class="glow" id="glow"></div>
+
+    <h1 class="title" aria-label="Lucas Flame">
+      <span class="w grad-ch" id="w1"><span class="mask">LUCAS</span></span>
+      <span class="w grad-ch" id="w2"><span class="mask">FLAME</span><sup>®</sup></span>
+    </h1>
+
+    <div class="side lbl">
+      <p class="fx"><b>1,2M+ seguidores,</b> em 6 redes<br>com audiência adulta<br>e poder de compra</p>
+      <p class="fx">Mais de<br><b>150 marcas</b><br>alavancadas</p>
+    </div>
+
+    <div class="photo" id="photo">
+      <div class="tilt" id="tilt"><img src="lucas.webp" alt="Lucas Flame" id="photoImg" width="984" height="1436"></div>
+    </div>
+
+    <div class="code lbl fx"><span>LF—2026.</span><span class="ln"></span></div>
+
+    <div class="hbot">
+      <div style="display:flex;align-items:center" class="fx">
+        <a href="#numeros" class="pill">Nossos números <i>↓</i></a>
+        <span class="ava">LF</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:26px" class="fx">
+        <a href="https://instagram.com/lucasflame" target="_blank" rel="noopener" class="lbl" style="font-weight:600">Instagram ↗</a>
+        <div class="dots"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- the sheet that slides over the hero -->
+    <div class="sheet" id="sheet">
+      <div class="sheet-in" id="numeros">
+        <div>
+          <div class="idx">0 1 /</div>
+          <h2 class="wide grad" style="margin-top:14px">Audiência<br>que assiste<br>até o fim.</h2>
+        </div>
+        <div><p>Não é um Instagram com vaidade de seguidores. É uma operação multiplataforma que entrega o mesmo criativo em seis pontos de contato — multiplicando o alcance que a sua marca paga.</p><div class="bar2"><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="sec wz" id="wz" style="padding-top:clamp(10px,3vh,40px)">
+  <div class="stats">
+    <div class="stat" data-rv><div class="lbl">Seguidores totais</div><div class="n"><span data-count="1.2" data-dec="1">0</span><span class="u">M+</span></div><div class="lbl" style="color:var(--mute)">Distribuídos em 6 plataformas</div></div>
+    <div class="stat" data-rv><div class="lbl">Contas alcançadas</div><div class="n"><span data-count="5.2" data-dec="1">0</span><span class="u">M</span></div><div class="lbl" style="color:var(--mute)">Por mês · últimos 90 dias</div></div>
+    <div class="stat" data-rv><div class="lbl">Marcas alavancadas</div><div class="n"><span class="u">+</span><span data-count="150">0</span></div><div class="lbl" style="color:var(--mute)">Tech, IA, finanças, educação</div></div>
+    <div class="stat" data-rv><div class="lbl">Melhor publi</div><div class="n"><span data-count="4.9" data-dec="1">0</span><span class="u">M</span></div><div class="lbl" style="color:var(--mute)">Views · campanha Adobe</div></div>
+  </div>
+
+  <div class="plats">
+    <div class="plat" data-rv><span class="idx">01</span><span class="nm">Instagram</span><span class="bar"><b data-w="100"></b></span><span class="num">596k</span><span class="ar">→</span></div>
+    <div class="plat" data-rv><span class="idx">02</span><span class="nm">Facebook</span><span class="bar"><b data-w="65"></b></span><span class="num">390k</span><span class="ar">→</span></div>
+    <div class="plat" data-rv><span class="idx">03</span><span class="nm">TikTok</span><span class="bar"><b data-w="25"></b></span><span class="num">147k</span><span class="ar">→</span></div>
+    <div class="plat" data-rv><span class="idx">04</span><span class="nm">Threads</span><span class="bar"><b data-w="19"></b></span><span class="num">111k</span><span class="ar">→</span></div>
+    <div class="plat" data-rv><span class="idx">05</span><span class="nm">Kwai</span><span class="bar"><b data-w="5"></b></span><span class="num">25k</span><span class="ar">→</span></div>
+    <div class="plat" data-rv><span class="idx">06</span><span class="nm">Canais internos</span><span class="bar"><b data-w="2"></b></span><span class="num">4,2k</span><span class="ar">→</span></div>
+    <div class="plat" data-rv><span class="idx">07</span><span class="nm">YT Shorts</span><span class="bar"><b data-w="1.5"></b></span><span class="num">3k</span><span class="ar">→</span></div>
+  </div>
+</section>
+
+<!-- ================= VIDEOS (horizontal) ================= -->
+<section class="reel" id="reel">
+  <div class="reel-pin">
+    <div class="reel-top">
+      <div>
+        <div class="idx" style="color:rgba(255,255,255,.45)">0 2 /</div>
+        <h2 class="wide" style="margin-top:14px">É assim que sua<br>marca vai parecer.</h2>
+      </div>
+      <div class="lbl">Publis reais. Roteiro testado, gancho calibrado, produção pensada para reter — e converter.</div>
+    </div>
+    <div class="track" id="track">
+      <div class="vcard intro">
+        <div class="lbl" style="color:rgba(255,255,255,.55)">+100 vídeos publicitários<br>+3M views somadas em publis</div>
+        <div class="big">+3<span>M</span></div>
+      </div>
+      <!-- cards injected -->
+    </div>
+    <div class="progress"><b id="reelProg"></b></div>
+  </div>
+</section>
+
+<!-- ================= BRANDS ================= -->
+<section class="sec brands" id="marcas">
+  <div class="head">
+    <div>
+      <div class="idx">0 3 /</div>
+      <h2 class="wide grad" style="margin-top:14px"><span class="mline"><span>Marcas que</span></span><span class="mline"><span>já confiaram</span></span></h2>
+    </div>
+    <div class="lbl">Ferramentas de IA, apps e mídia — de startups a gigantes globais.</div>
+  </div>
+  <div class="brow" id="brow"></div>
+  <div class="bprog"><b id="bprog"></b></div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="big-mq">
+  <div class="mq" id="mq1"><span>50.000 views garantidas</span><span class="o">Repost em 6 redes</span><span class="a">Ad Code 90 dias</span><span>50.000 views garantidas</span><span class="o">Repost em 6 redes</span><span class="a">Ad Code 90 dias</span></div>
+</div>
+
+<!-- ================= AUDIENCE ================= -->
+<section class="sec" id="audiencia">
+  <div class="head">
+    <div>
+      <div class="idx">0 4 /</div>
+      <h2 class="wide" style="margin-top:14px"><span class="mline"><span>Quem está do</span></span><span class="mline"><span>outro lado</span></span></h2>
+    </div>
+    <div class="lbl">Majoritariamente adulta, urbana e com poder de compra. Ideal para tech, finanças, educação e produtos premium.</div>
+  </div>
+
+  <div class="aud">
+    <div>
+      <div class="gender">
+        <div class="n"><span data-count="65">0</span><small>%</small></div>
+        <div class="sub lbl">Homens<br><span style="color:var(--mute)">35% mulheres</span></div>
+      </div>
+      <div class="split"><b id="gsplit"></b></div>
+      <div class="split-l lbl" style="color:var(--mute)"><span>Homens 65%</span><span>Mulheres 35%</span></div>
+    </div>
+    <div class="ages">
+      <div class="lbl" style="margin-bottom:8px">Idade · últimos 30 dias</div>
+      <div class="age top"><span class="lbl">35–44</span><span class="bar"><b data-w="100"></b></span><span class="v">36,5%</span></div>
+      <div class="age"><span class="lbl">25–34</span><span class="bar"><b data-w="86"></b></span><span class="v">31,5%</span></div>
+      <div class="age"><span class="lbl">45–54</span><span class="bar"><b data-w="51"></b></span><span class="v">18,5%</span></div>
+      <div class="age"><span class="lbl">18–24</span><span class="bar"><b data-w="18"></b></span><span class="v">6,7%</span></div>
+      <div class="age"><span class="lbl">55–64</span><span class="bar"><b data-w="13"></b></span><span class="v">4,7%</span></div>
+      <div class="age"><span class="lbl">65+</span><span class="bar"><b data-w="4"></b></span><span class="v">1,3%</span></div>
+    </div>
+  </div>
+
+  <div class="countries">
+    <div class="country" data-rv><div class="lbl">Brasil</div><div class="v">88%</div></div>
+    <div class="country" data-rv><div class="lbl">São Paulo</div><div class="v">6,4%</div></div>
+    <div class="country" data-rv><div class="lbl">Rio de Janeiro</div><div class="v">3,1%</div></div>
+    <div class="country" data-rv><div class="lbl">Portugal</div><div class="v">2,1%</div></div>
+  </div>
+</section>
+
+<!-- ================= OFFER ================= -->
+<section class="sec offer" id="oferta">
+  <div class="head">
+    <div>
+      <div class="idx">0 5 /</div>
+      <h2 class="wide" style="margin-top:14px"><span class="mline"><span>Tudo em um</span></span><span class="mline"><span>pacote só.</span></span></h2>
+    </div>
+    <div class="lbl">Roteiro, produção, distribuição, mídia paga e direitos de uso. Sem cobranças extras.</div>
+  </div>
+
+  <div class="ogrid">
+    <div class="price">
+      <div class="lbl" style="display:flex;justify-content:space-between"><span>Pacote de Parceria</span><span style="color:#c873ff">● Vagas 2026</span></div>
+      <div class="from lbl">De US$ 1.880</div>
+      <div class="amt"><small>US$</small>880</div>
+      <div class="lbl" style="color:rgba(255,255,255,.55)">Campanha completa · ativo de performance,<br>não publi isolada</div>
+      <a class="pill dark" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=5542999623798&amp;text=Ol%C3%A1%2C+quero+fechar+uma+parceria&amp;type=phone_number&amp;app_absent=0">Aplicar para parceria →</a>
+      <div class="tags lbl"><span>PayPal</span><span>Transferência</span><span>Resposta em 48h</span></div>
+    </div>
+    <div class="items">
+      <div class="item hl" data-rv><div><h3>50.000 views garantidas no Instagram</h3><p>Se o vídeo não bater, eu impulsiono via Meta Ads com o mesmo criativo até atingir. Janela de até 14 dias, budget incluso.</p></div></div>
+      <div class="item" data-rv><div><h3>1 Reel collab + repost em todas as redes</h3><p>Instagram, TikTok, Threads, Facebook, Kwai e YouTube Shorts — mesmo criativo, seis pontos de contato.</p></div></div>
+      <div class="item" data-rv><div><h3>Automação no Direct com link rastreável</h3><p>Cada comentário vira um lead qualificado na DM. Você sabe quem clicou, de onde veio e quando.</p></div></div>
+      <div class="item" data-rv><div><h3>30 dias de link na bio + 1 Story</h3><p>Tráfego direto para a sua oferta e um Story de até 60 s falando da marca, com CTA.</p></div></div>
+      <div class="item" data-rv><div><h3>90 dias de Ad Code (whitelisting)</h3><p>Rode o vídeo como anúncio na sua conta de Meta Ads, com a credibilidade do meu perfil, por 3 meses.</p></div></div>
+      <div class="item" data-rv><div><h3>Escala em mídia paga + canais internos</h3><p>O criativo vencedor pode ser escalado em mídia paga, com reforço nos canais internos quando fizer sentido.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec proc">
+  <div class="head" style="padding-top:clamp(40px,8vh,100px)">
+    <div>
+      <div class="idx" style="color:rgba(255,255,255,.45)">0 6 /</div>
+      <h2 class="wide" style="margin-top:14px"><span class="mline"><span>De brief a milhões</span></span><span class="mline"><span>em 15 dias.</span></span></h2>
+    </div>
+  </div>
+  <div class="steps" id="steps">
+    <span class="rail" id="rail"></span>
+    <div class="step" data-rv><div class="d lbl">Dia 1</div><div class="k">01</div><h4>Você aplica</h4><p>Marca, produto e objetivo. Resposta em até 48h úteis.</p></div>
+    <div class="step" data-rv><div class="d lbl">Dia 5</div><div class="k">02</div><h4>Brief + roteiro</h4><p>Call de alinhamento, gancho e CTA. Roteiro enviado para aprovação.</p></div>
+    <div class="step" data-rv><div class="d lbl">Dia 10</div><div class="k">03</div><h4>Gravação e edição</h4><p>Produção com qualidade Studio Flame, no formato que mais converte.</p></div>
+    <div class="step" data-rv><div class="d lbl">Dia 14+</div><div class="k">04</div><h4>No ar + escala</h4><p>Collab, repost, automação, link na bio e Ad Code ativo.</p></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot" id="contato">
+  <div class="fgrid">
+    <div>
+      <h3 class="wide grad">Eu roteirizo, eu gravo,<br>eu edito. Você vende.</h3>
+      <div class="lbl" style="color:var(--mute);margin-top:14px">Manifesto Studio Flame</div>
+      <div class="cta-row">
+        <a class="pill dark" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=5542999623798&amp;text=Ol%C3%A1%2C+quero+fechar+uma+parceria&amp;type=phone_number&amp;app_absent=0">WhatsApp →</a>
+        <a class="pill" style="background:#fff" href="mailto:parcerias@studioflame.com.br">E-mail <i>@</i></a>
+      </div>
+    </div>
+    <h3 class="wide" style="font-size:clamp(22px,2vw,32px)">Fale<br>comigo</h3>
+    <ul>
+      <li><a href="https://instagram.com/lucasflame" target="_blank" rel="noopener">Instagram ↗</a></li>
+      <li><a href="/flamelinks">Flame Links ↗</a></li>
+      <li><a href="mailto:parcerias@studioflame.com.br">parcerias@ ↗</a></li>
+      <li><a href="/">Mídia kit completo ↗</a></li>
+      <li><a href="#reel">Vídeos ↗</a></li>
+      <li><a href="#oferta">Oferta ↗</a></li>
+    </ul>
+  </div>
+  <div class="foot-av" id="footAv" aria-hidden="true"><canvas id="waveCv"></canvas></div>
+  <div class="giant" id="giant" aria-hidden="true"><span>LUCAS</span> <span>FLAME<sup>®</sup></span></div>
+  <div class="fbar lbl"><span>© 2026 · Studio Flame</span><span>Feito por @lucasflame</span><span>Brasil · Mundo</span></div>
+</footer>
+
+</main>
+
+<div class="walker" id="walker" aria-hidden="true"><canvas id="walkCv"></canvas></div>
+
+<script>window.WALK_N = 60; window.WALK_T = 61; window.WAVE_N = 40; window.WAVE_STOP = .7; window.WALK_PX = 1100;</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- data ---------- */
+  const videos = [
+    ['video1','Ribbi'],['video2','Viver de IA'],['video3','MonitorCorp'],
+    ['video4','Catalozap'],['video5','Manychat'],['video6','Emergent']
+  ];
+  const track = $('#track');
+  videos.forEach(([v, brand], i) => {
+    const el = document.createElement('div');
+    el.className = 'vcard';
+    el.innerHTML = `<video muted playsinline loop preload="none" poster="/videos/${v.replace('video','poster')}.jpg"><source src="/videos/${v}.mp4" type="video/mp4"></video>
+      <div class="cap"><span class="pill">${brand}</span><span class="lbl" style="opacity:.7">LF/0${i+1}</span></div>`;
+    track.appendChild(el);
+  });
+
+  const brands = [
+    ['capcut','CapCut'],['runway','Runway'],['replit','Replit'],['manychat','Manychat'],
+    ['pixverse','PixVerse'],['filmora','Filmora'],['exame','Exame'],['kimi','Kimi'],
+    ['opus','OpusClip'],['tripo','Tripo'],['wps-office','WPS Office'],['ccleaner','CCleaner'],
+    ['99food','99Food'],['wayinvideo','WayinVideo'],['buzzy','Buzzy'],['domoai','DomoAI']
+  ];
+  const brow = $('#brow');
+  brands.forEach(([f, n], i) => {
+    brow.insertAdjacentHTML('beforeend', `<div class="btile"><div class="im"><img loading="lazy" src="/flamelinks/logos/${f}.webp" alt="${n}"></div><div class="t lbl"><span><b>${n}</b></span><span>${String(i+1).padStart(2,'0')}</span></div></div>`);
+  });
+
+  /* ---------- menu ---------- */
+  $('#menuBtn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  $$('#menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+
+  /* ---------- videos play when visible (always muted) ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target; v.muted = true;
+    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
+  }), { threshold: .35 });
+  $$('.vcard video').forEach(v => io.observe(v));
+
+  if (!window.gsap || reduce) {
+    $$('[data-rv],.fx,#photoImg').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
+    $$('.title .ch').forEach(e => e.style.transform = 'none');
+    $$('[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
+    $$('[data-count]').forEach(e => e.textContent = (+e.dataset.count).toLocaleString('pt-BR', {minimumFractionDigits: +(e.dataset.dec||0)}));
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- smooth scroll ---------- */
+  const lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 120);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = $(id); if (!t) return;
+    e.preventDefault();
+    // #numeros lives inside the sticky hero: jump to the end of the hero animation
+    if (id === '#numeros') lenis.scrollTo($('#hero').offsetTop + $('#hero').offsetHeight - innerHeight, { duration: 1.6 });
+    else lenis.scrollTo(t, { duration: 1.6 });
+  }));
+
+  /* ---------- split title into chars ---------- */
+  $$('.title .mask').forEach(m => {
+    m.innerHTML = [...m.textContent].map(c => `<span class="ch">${c}</span>`).join('');
+  });
+  // one continuous gradient across the split letters of FLAME
+  const gradChars = () => $$('.grad-ch .mask').forEach(m => {
+    const r = m.getBoundingClientRect();
+    m.querySelectorAll('.ch').forEach(c => { c.style.backgroundSize = `${r.width}px 100%`; c.style.backgroundPosition = `${-(c.getBoundingClientRect().left - r.left)}px 0`; });
+  });
+  gradChars(); addEventListener('resize', gradChars); document.fonts && document.fonts.ready.then(gradChars);
+
+  /* ---------- intro ---------- */
+  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  intro
+    .to('.title .ch', { y: 0, duration: 1.3, stagger: .035 }, .15)
+    .to('.fx', { opacity: 1, y: 0, duration: 1, stagger: .07 }, .8)
+    .from('.hdr > *', { y: -20, opacity: 0, duration: 1, stagger: .08 }, .6);
+
+  const mm = gsap.matchMedia();
+
+  mm.add({ desk: '(min-width: 821px)', mob: '(max-width: 820px)' }, ctx => {
+    const { desk } = ctx.conditions;
+
+    /* ---------- HERO scrub ---------- */
+    const sheetTop = desk ? .22 : .32; // fraction of viewport where the sheet stops
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: 1 }
+    });
+    tl.to('#w1', { xPercent: desk ? -55 : -30, opacity: 0, ease: 'power2.in', duration: .55 }, 0)
+      .to('#w2', { xPercent: desk ? 55 : 30, opacity: 0, ease: 'power2.in', duration: .55 }, 0)
+      .to('.side, .code, .hbot', { opacity: 0, y: -30, duration: .25 }, 0)
+      .to('#sheet', { yPercent: -(1 - sheetTop) * 100, ease: 'power2.inOut', duration: .8 }, .05)
+      .from('#sheet h2, #sheet p, #sheet .idx, #sheet .bar2', { y: 80, opacity: 0, stagger: .05, duration: .4 }, .6);
+
+
+    /* ---------- horizontal videos (desktop) ---------- */
+    if (desk) {
+      const dist = () => Math.max(0, track.scrollWidth - (innerWidth - 2 * track.offsetLeft));
+      gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: '#reel', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+          onUpdate: s => gsap.set('#reelProg', { scaleX: s.progress }) }
+      });
+      gsap.from('.vcard:not(.intro)', { y: 120, rotate: 3, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out',
+        scrollTrigger: { trigger: '#reel', start: 'top 70%' } });
+    }
+
+    /* ---------- brand row drift ---------- */
+    gsap.fromTo(brow, { x: desk ? '6vw' : '10vw' }, {
+      x: () => -(brow.scrollWidth - innerWidth * .9), ease: 'none',
+      scrollTrigger: { trigger: '#marcas', start: 'top bottom', end: 'bottom top', scrub: 1, invalidateOnRefresh: true,
+        onUpdate: s => gsap.set('#bprog', { scaleX: s.progress }) }
+    });
+  });
+
+  /* ---------- masked line reveals ---------- */
+  $$('.head h2').forEach(h => {
+    gsap.from(h.querySelectorAll('.mline > span'), { yPercent: 110, duration: 1.2, stagger: .08, ease: 'expo.out',
+      scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+
+  /* ---------- generic reveals ---------- */
+  ScrollTrigger.batch('[data-rv]', {
+    start: 'top 90%',
+    onEnter: b => gsap.to(b, { opacity: 1, y: 0, stagger: .07, duration: 1.1, ease: 'expo.out' })
+  });
+
+  /* ---------- bars ---------- */
+  $$('[data-w]').forEach(b => gsap.to(b, { width: b.dataset.w + '%', duration: 1.6, ease: 'expo.out',
+    scrollTrigger: { trigger: b, start: 'top 92%' } }));
+  gsap.to('#gsplit', { width: '65%', duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '#gsplit', start: 'top 90%' } });
+
+  /* ---------- counters ---------- */
+  $$('[data-count]').forEach(el => {
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0), o = { v: 0 };
+    gsap.to(o, { v: end, duration: 2, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%' },
+      onUpdate: () => el.textContent = o.v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) });
+  });
+
+  /* ---------- marquee driven by scroll ---------- */
+  gsap.fromTo('#mq1', { xPercent: 0 }, { xPercent: -50, ease: 'none',
+    scrollTrigger: { trigger: '.big-mq', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+
+  /* ---------- process rail ---------- */
+  gsap.to('#rail', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 80%', end: 'bottom 60%', scrub: 1 } });
+
+  /* ---------- footer: giant word ---------- */
+  /* the replica walks in behind the giant name, stops and smiles at the camera (scrubbed to the end of the page) */
+  (() => {
+    const N = window.WAVE_N || 0; if (!N) return;
+    const cv = $('#waveCv'), cx = cv.getContext('2d'); let last = -1;
+    const fr = Array.from({ length: N }, (_, i) => { const im = new Image(); im.decoding = 'async';
+      im.onload = () => { if (cv.width === 300) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; last = -1; show(cur); } };
+      im.src = `walk/w${String(i).padStart(3, '0')}.webp`; return im; });
+    let cur = 0;
+    const show = p => { cur = p;
+      const q = Math.min(1, p / .85);                                  // last 15% of the scroll holds the final look
+      const n = Math.min(N - 1, Math.floor(q * N));
+      const walk = Math.min(1, q / (window.WAVE_STOP || .4));          // walking part: slides in from the left to the centre
+      cv.style.transform = `translateX(${(-(1 - (1 - Math.pow(1 - walk, 2))) * innerWidth * .5).toFixed(1)}px)`;
+      const im = fr[n]; if (n !== last && im.complete && im.naturalWidth) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0); last = n; } };
+    ScrollTrigger.create({ trigger: '#footAv', start: 'top 95%', end: () => 'max', scrub: true, onUpdate: st => show(st.progress), onRefresh: st => show(st.progress) });
+  })();
+  gsap.from('#giant span', { yPercent: 100, opacity: 0, stagger: .12, duration: 1.4, ease: 'expo.out',
+    scrollTrigger: { trigger: '#giant', start: 'top 95%' } });
+
+
+  /* ---------- 3D replica: front view under the title → camera orbits behind him → side-profile walk (folds 1–3) ---------- */
+  (() => {
+    const N = window.WALK_N || 0, T = window.WALK_T || 0;
+    if (!N) return;
+    const box = $('#walker'), cv = $('#walkCv'), cx = cv.getContext('2d');
+    const load = (pre, n) => Array.from({ length: n }, (_, i) => {
+      const im = new Image(); im.decoding = 'async';
+      im.src = `walk/${pre}${String(i).padStart(3, '0')}.webp`;
+      im.onload = () => { if (cv.width === 300) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; last = null; } };
+      return im;
+    });
+    const trans = load('t', T), loop = load('f', N);
+    const draw = im => { if (!im || !im.complete || !im.naturalWidth) return false; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0); return true; };
+    const hero = $('#hero'), reel = $('#reel'), title = $('.title');
+    const clamp = v => Math.min(1, Math.max(0, v));
+    const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let ss = scrollY, last = null, born = performance.now();
+    const tick = now => {
+      ss += (scrollY - ss) * .16;
+      const mob = innerWidth < 821;
+      const heroEnd = hero.offsetTop + hero.offsetHeight - innerHeight;
+      const p = clamp(ss / Math.max(1, heroEnd));            // 0 at top → 1 when the "01" fold is in place
+      // size + position: start centred under the title, end at the walk spot
+      const H = box.offsetHeight, W = H * (cv.width / cv.height || .53);
+      const h0 = Math.max(innerHeight * .45, innerHeight - (title.offsetTop + title.offsetHeight) - 14);   // stays below the title
+      const s0 = Math.min(2.6, h0 / H);
+      const x0 = (innerWidth - W * s0) / 2;
+      const x1 = mob ? innerWidth - W * .88 : innerWidth * .03;
+      const m = io(clamp((p - .08) / .82));
+      const sc = s0 + (1 - s0) * m, x = x0 + (x1 - x0) * m;
+      // fade in on load; on phones fade out before the numbers
+      const outP = mob ? clamp((ss - heroEnd - innerHeight * .15) / (innerHeight * .35)) : 0;
+      const reelTop = (reel.closest('.pin-spacer') || reel).getBoundingClientRect().top + scrollY;
+      const vis = ss < reelTop + 10 && outP < 1;
+      const intro = clamp((now - born - 500) / 900);
+      box.style.visibility = vis ? 'visible' : 'hidden';
+      box.style.opacity = (intro * (1 - outP)).toFixed(3);
+      box.style.transform = `translate3d(${x.toFixed(1)}px,${((1 - intro) * 50).toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+      // frames: orbit clip while the hero scrolls, then the walk loop (driven by scroll)
+      let im;
+      const tp = clamp((p - .04) / .9);
+      if (T && tp < 1) im = trans[Math.min(T - 1, Math.floor(tp * T))];
+      else { const n = ((Math.floor(Math.max(0, ss - heroEnd * .94) / (window.WALK_PX || 1100) * N) % N) + N) % N; im = loop[n]; }
+      if (im !== last && draw(im)) last = im;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
