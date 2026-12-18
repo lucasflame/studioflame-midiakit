@@ -160,11 +160,23 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 .reel-top h2{font-size:clamp(36px,4.6vw,88px)}
 .reel-top .lbl{color:rgba(255,255,255,.55);text-align:right;max-width:280px}
 .track{display:flex;gap:clamp(14px,1.6vw,26px);will-change:transform;width:max-content}
-.vcard{position:relative;height:62vh;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1d1d1d;flex:none}
+.vcard{position:relative;height:62vh;aspect-ratio:9/16;border-radius:calc(62vh * 9 / 16 * .14);overflow:hidden;background:#1d1d1d;flex:none}
 .vcard video,.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vcard .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .vcard .cap .pill{height:32px;padding:0 14px;background:rgba(255,255,255,.16);color:#fff}
 .vcard:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.6));z-index:1}
+/* 3D iPhone fixed in the middle: the cards slide through its screen */
+.vstage{position:relative;--cw:calc(62vh * 9 / 16);--bz:1.7vh;--rr:calc(var(--cw) * .14)}
+.phone{position:absolute;left:50%;top:50%;z-index:4;pointer-events:none;width:calc(var(--cw) + var(--bz) * 2 - 4px);height:calc(62vh + var(--bz) * 2 - 4px);translate:-50% -50%;border-radius:calc(var(--rr) + var(--bz));border:var(--bz) solid #0a0a0b;
+  box-shadow:0 0 0 1.5px #5d5d63,0 0 0 3px #2b2b2f,0 0 0 4.5px #8a8a90,inset 0 0 0 1.5px #1e1e21,0 50px 90px -10px rgba(0,0,0,.75),0 0 120px rgba(155,31,232,.18)}
+.phone .side{position:absolute;inset:calc(var(--bz) * -1 - 4px);border-radius:inherit;z-index:-1;transform:translate(10px,8px);background:linear-gradient(135deg,#3a3a3f,#141416 60%);box-shadow:0 0 0 1px #000}
+.phone i{position:absolute;width:5px;border-radius:3px;background:linear-gradient(90deg,#6c6c72,#2c2c30)}
+.phone .b1{left:calc(var(--bz) * -1 - 9px);top:14%;height:5%}
+.phone .b2{left:calc(var(--bz) * -1 - 9px);top:23%;height:9%}
+.phone .b3{left:calc(var(--bz) * -1 - 9px);top:34%;height:9%}
+.phone .b4{right:calc(var(--bz) * -1 - 9px);top:26%;height:13%}
+.phone .isl{position:absolute;left:50%;top:1.6vh;translate:-50% 0;width:30%;height:3.1vh;border-radius:99px;background:#000;box-shadow:inset 0 0 0 1px #151517}
+.phone .glare{position:absolute;inset:0;border-radius:var(--rr);background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 32%,transparent 46%,transparent 78%,rgba(255,255,255,.05))}
 .vcard.intro{aspect-ratio:auto;width:clamp(240px,24vw,380px);background:transparent;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
 .vcard.intro:after{display:none}
 .vcard.intro .big{font-weight:600;font-size:clamp(64px,7vw,130px);letter-spacing:-.05em;line-height:.9}
@@ -325,6 +337,8 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
   .reel-pin{height:auto;padding:80px 0 70px}
   .reel-top{padding:0 var(--pad);flex-direction:column;align-items:flex-start;gap:14px}
   .reel-top .lbl{text-align:left}
+  .phone{display:none}
+  .vcard:not(.intro){border:6px solid #0a0a0b;box-shadow:0 0 0 1.5px #5d5d63,0 0 0 3px #2b2b2f}
   .track{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding:0 var(--pad);scrollbar-width:none}
   .track::-webkit-scrollbar{display:none}
   .vcard{height:auto;width:68vw;scroll-snap-align:center}
@@ -450,12 +464,15 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
       </div>
       <div class="lbl">Publis reais. Roteiro testado, gancho calibrado, produção pensada para reter — e converter.</div>
     </div>
+    <div class="vstage">
+    <div class="phone" id="phone" aria-hidden="true"><span class="side"></span><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="isl"></span><span class="glare"></span></div>
     <div class="track" id="track">
       <div class="vcard intro">
         <div class="lbl" style="color:rgba(255,255,255,.55)">+100 vídeos publicitários<br>+3M views somadas em publis</div>
         <div class="big">+3<span>M</span></div>
       </div>
       <!-- cards injected -->
+    </div>
     </div>
     <div class="progress"><b id="reelProg"></b></div>
   </div>
@@ -740,12 +757,17 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 
     /* ---------- horizontal videos (desktop) ---------- */
     if (desk) {
-      const dist = () => Math.max(0, track.scrollWidth - (innerWidth - 2 * track.offsetLeft));
-      gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: '#reel', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
-          onUpdate: s => gsap.set('#reelProg', { scaleX: s.progress }) }
-      });
+      // the track slides so each video lands exactly inside the iPhone screen, rests there, then moves on
+      const vids = $$('.vcard:not(.intro)', track);
+      const xFor = c => innerWidth / 2 - (track.parentNode.getBoundingClientRect().left + track.offsetLeft + c.offsetLeft + c.offsetWidth / 2);
+      const shade = () => { const mid = innerWidth / 2; vids.forEach(c => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid) / r.width; c.style.opacity = (1 - Math.min(.6, d * .45)).toFixed(3); }); };
+      const tlv = gsap.timeline({ defaults: { ease: 'power2.inOut' },
+        scrollTrigger: { trigger: '#reel', start: 'top top', end: () => '+=' + vids.length * innerHeight * .55, pin: true, scrub: 1, invalidateOnRefresh: true,
+          onUpdate: s => { gsap.set('#reelProg', { scaleX: s.progress }); shade(); } } });
+      tlv.fromTo(track, { x: () => xFor(vids[0]) }, { x: () => xFor(vids[0]), duration: .55 });
+      vids.forEach((c, i) => { if (i) { tlv.to(track, { x: () => xFor(c), duration: 1 }); tlv.to({}, { duration: .55 }); } });
+      shade();
+      gsap.from('#phone', { y: 140, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#reel', start: 'top 70%' } });
       gsap.from('.vcard:not(.intro)', { y: 120, rotate: 3, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out',
         scrollTrigger: { trigger: '#reel', start: 'top 70%' } });
     }
