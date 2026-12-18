@@ -139,6 +139,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* platforms */
 .plats{margin-top:clamp(60px,10vh,120px)}
+a.plat{color:inherit;text-decoration:none;cursor:pointer}
 .plat{display:grid;grid-template-columns:70px 1.4fr 1fr 1fr 40px;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);position:relative;overflow:hidden;cursor:default}
 .plat:last-child{border-bottom:1px solid var(--line)}
 .plat:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
@@ -355,7 +356,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <a href="#oferta"><small>05</small>Oferta</a>
     <a href="#contato"><small>06</small>Contato</a>
   </nav>
-  <div class="menu-foot lbl"><span>parcerias@studioflame.com.br</span><span>@lucasflame</span></div>
+  <div class="menu-foot lbl"><span>parcerias@studioflame.com.br</span><span>@lucasflame.ai</span></div>
 </div>
 
 <main id="top">
@@ -387,7 +388,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <span class="ava">LF</span>
       </div>
       <div style="display:flex;align-items:center;gap:26px" class="fx">
-        <a href="https://instagram.com/lucasflame" target="_blank" rel="noopener" class="lbl" style="font-weight:600">Instagram ↗</a>
+        <a href="https://www.instagram.com/lucasflame.ai/" target="_blank" rel="noopener" class="lbl" style="font-weight:600">Instagram ↗</a>
         <div class="dots"><span></span><span></span><span></span><span></span></div>
       </div>
     </div>
@@ -415,13 +416,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 
   <div class="plats">
-    <div class="plat" data-rv><span class="idx">01</span><span class="nm">Instagram</span><span class="bar"><b data-w="100"></b></span><span class="num">596k</span><span class="ar">→</span></div>
-    <div class="plat" data-rv><span class="idx">02</span><span class="nm">Facebook</span><span class="bar"><b data-w="65"></b></span><span class="num">390k</span><span class="ar">→</span></div>
-    <div class="plat" data-rv><span class="idx">03</span><span class="nm">TikTok</span><span class="bar"><b data-w="25"></b></span><span class="num">147k</span><span class="ar">→</span></div>
-    <div class="plat" data-rv><span class="idx">04</span><span class="nm">Threads</span><span class="bar"><b data-w="19"></b></span><span class="num">111k</span><span class="ar">→</span></div>
-    <div class="plat" data-rv><span class="idx">05</span><span class="nm">Kwai</span><span class="bar"><b data-w="5"></b></span><span class="num">25k</span><span class="ar">→</span></div>
-    <div class="plat" data-rv><span class="idx">06</span><span class="nm">Canais internos</span><span class="bar"><b data-w="2"></b></span><span class="num">4,2k</span><span class="ar">→</span></div>
-    <div class="plat" data-rv><span class="idx">07</span><span class="nm">YT Shorts</span><span class="bar"><b data-w="1.5"></b></span><span class="num">3k</span><span class="ar">→</span></div>
+    <a class="plat" data-rv href="https://www.instagram.com/lucasflame.ai/" target="_blank" rel="noopener" aria-label="Instagram — abrir perfil"><span class="idx">01</span><span class="nm">Instagram</span><span class="bar"><b data-w="100"></b></span><span class="num">596k</span><span class="ar">→</span></a>
+    <a class="plat" data-rv href="https://www.facebook.com/lucasflame" target="_blank" rel="noopener" aria-label="Facebook — abrir perfil"><span class="idx">02</span><span class="nm">Facebook</span><span class="bar"><b data-w="65"></b></span><span class="num">390k</span><span class="ar">→</span></a>
+    <a class="plat" data-rv href="https://www.tiktok.com/@lucasflame.ai" target="_blank" rel="noopener" aria-label="TikTok — abrir perfil"><span class="idx">03</span><span class="nm">TikTok</span><span class="bar"><b data-w="25"></b></span><span class="num">147k</span><span class="ar">→</span></a>
+    <a class="plat" data-rv href="https://www.threads.com/@lucasflame.ai" target="_blank" rel="noopener" aria-label="Threads — abrir perfil"><span class="idx">04</span><span class="nm">Threads</span><span class="bar"><b data-w="19"></b></span><span class="num">111k</span><span class="ar">→</span></a>
+    <a class="plat" data-rv href="https://www.kwai.com/@lucasflame.ai" target="_blank" rel="noopener" aria-label="Kwai — abrir perfil"><span class="idx">05</span><span class="nm">Kwai</span><span class="bar"><b data-w="5"></b></span><span class="num">25k</span><span class="ar">→</span></a>
+    <div class="plat" data-rv><span class="idx">06</span><span class="nm">Canais internos</span><span class="bar"><b data-w="2"></b></span><span class="num">4,2k</span><span class="ar"></span></div>
+    <a class="plat" data-rv href="https://www.youtube.com/@lucasflame.ai02/shorts" target="_blank" rel="noopener" aria-label="YT Shorts — abrir perfil"><span class="idx">07</span><span class="nm">YT Shorts</span><span class="bar"><b data-w="1.5"></b></span><span class="num">3k</span><span class="ar">→</span></a>
   </div>
 </section>
 
@@ -562,7 +563,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <h3 class="wide" style="font-size:clamp(22px,2vw,32px)">Fale<br>comigo</h3>
     <ul>
-      <li><a href="https://instagram.com/lucasflame" target="_blank" rel="noopener">Instagram ↗</a></li>
+      <li><a href="https://www.instagram.com/lucasflame.ai/" target="_blank" rel="noopener">Instagram ↗</a></li>
       <li><a href="/flamelinks">Flame Links ↗</a></li>
       <li><a href="mailto:parcerias@studioflame.com.br">parcerias@ ↗</a></li>
       <li><a href="/">Mídia kit completo ↗</a></li>
@@ -572,7 +573,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
   <div class="foot-av" id="footAv" aria-hidden="true"><canvas id="waveCv"></canvas></div>
   <div class="giant" id="giant" aria-hidden="true"><span>LUCAS</span> <span>FLAME<sup>®</sup></span></div>
-  <div class="fbar lbl"><span>© 2026 · Studio Flame</span><span>Feito por @lucasflame</span><span>Brasil · Mundo</span></div>
+  <div class="fbar lbl"><span>© 2026 · Studio Flame</span><span>Feito por @lucasflame.ai</span><span>Brasil · Mundo</span></div>
 </footer>
 
 </main>
