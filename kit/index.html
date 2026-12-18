@@ -163,6 +163,7 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 .vcard{position:relative;height:62vh;aspect-ratio:9/16;border-radius:calc(62vh * 9 / 16 * .14);overflow:hidden;background:#1d1d1d;flex:none}
 .vcard video,.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vcard .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.vcard .snd{right:16px;bottom:62px;width:40px;height:40px;background-size:20px}
 .vcard .cap .pill{height:32px;padding:0 14px;background:rgba(255,255,255,.16);color:#fff}
 .vcard:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.6));z-index:1}
 /* 3D iPhone fixed in the middle: the cards slide through its screen */
@@ -197,9 +198,9 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 .btile.on .shade{opacity:0}
 .btile.on .lg{opacity:0;transform:scale(.85)}
 .btile .im{cursor:pointer}
-.btile .snd{position:absolute;right:10px;bottom:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.92) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='%230d0d0d'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E");transition:transform .3s,background-color .3s}
-.btile .snd:hover{transform:scale(1.08)}
-.btile.loud .snd{background-color:var(--acc2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='%23fff'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+.btile .snd,.vcard .snd{position:absolute;right:10px;bottom:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.92) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='%230d0d0d'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E");transition:transform .3s,background-color .3s}
+.btile .snd:hover,.vcard .snd:hover{transform:scale(1.08)}
+.btile.loud .snd,.vcard.loud .snd{background-color:var(--acc2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z' fill='%23fff'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
 .btile .t a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
 .btile .t a:hover{border-color:currentColor}
 .btile .im:after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none;z-index:2}
@@ -631,6 +632,7 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
     const el = document.createElement('div');
     el.className = 'vcard';
     el.innerHTML = `<video muted playsinline loop preload="none" poster="/videos/${v.replace('video','poster')}.jpg"><source src="/videos/${v}.mp4" type="video/mp4"></video>
+      <button class="snd" type="button" aria-label="Ativar som" aria-pressed="false"></button>
       <div class="cap"><span class="pill">${brand}</span><span class="lbl" style="opacity:.7">LF/0${i+1}</span></div>`;
     track.appendChild(el);
   });
@@ -676,7 +678,7 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
     t.querySelector('.snd').addEventListener('click', e => {
       e.stopPropagation();
       const loud = !t.classList.contains('loud');
-      if (loud) $$('.btile.loud').forEach(o => o !== t && setLoud(o, false));
+      if (loud) { $$('.btile.loud').forEach(o => o !== t && setLoud(o, false)); $$('.vcard.loud').forEach(o => o.querySelector('.snd').click()); }
       setLoud(t, loud);
       if (loud && !t.classList.contains('on')) playT(t, true);
     });
@@ -689,10 +691,18 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
 
   /* ---------- videos play when visible (always muted) ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target; v.muted = true;
+    const v = e.target; v.muted = !v.closest('.vcard').classList.contains('loud');
     if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
   }), { threshold: .35 });
-  $$('.vcard video').forEach(v => io.observe(v));
+  const deskV = matchMedia('(min-width: 821px)').matches && !reduce && window.gsap;
+  if (!deskV) $$('.vcard video').forEach(v => io.observe(v)); // desktop: only the video inside the iPhone plays (see the reel timeline)
+  // sound button on the section videos: off by default; on = this video with audio, every other video on the page muted
+  $$('.vcard .snd').forEach(b => b.addEventListener('click', () => {
+    const c = b.closest('.vcard'), v = c.querySelector('video'), loud = !c.classList.contains('loud');
+    $$('.vcard.loud, .btile.loud').forEach(o => { if (o === c) return; o.classList.remove('loud'); o.querySelector('video').muted = true; const ob = o.querySelector('.snd'); ob.setAttribute('aria-pressed', false); ob.setAttribute('aria-label', 'Ativar som'); });
+    c.classList.toggle('loud', loud); v.muted = !loud; if (loud) { v.volume = 1; v.play().catch(() => {}); }
+    b.setAttribute('aria-pressed', loud); b.setAttribute('aria-label', loud ? 'Desativar som' : 'Ativar som');
+  }));
 
   if (!window.gsap || reduce) {
     $$('[data-rv],.fx,#photoImg').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
@@ -760,13 +770,27 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
       // the track slides so each video lands exactly inside the iPhone screen, rests there, then moves on
       const vids = $$('.vcard:not(.intro)', track);
       const xFor = c => innerWidth / 2 - (track.parentNode.getBoundingClientRect().left + track.offsetLeft + c.offsetLeft + c.offsetWidth / 2);
-      const shade = () => { const mid = innerWidth / 2; vids.forEach(c => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid) / r.width; c.style.opacity = (1 - Math.min(.6, d * .45)).toFixed(3); }); };
-      const tlv = gsap.timeline({ defaults: { ease: 'power2.inOut' },
-        scrollTrigger: { trigger: '#reel', start: 'top top', end: () => '+=' + vids.length * innerHeight * .55, pin: true, scrub: 1, invalidateOnRefresh: true,
-          onUpdate: s => { gsap.set('#reelProg', { scaleX: s.progress }); shade(); } } });
-      tlv.fromTo(track, { x: () => xFor(vids[0]) }, { x: () => xFor(vids[0]), duration: .55 });
-      vids.forEach((c, i) => { if (i) { tlv.to(track, { x: () => xFor(c), duration: 1 }); tlv.to({}, { duration: .55 }); } });
-      shade();
+      // dim the cards outside the phone, from cached positions (no layout reads while scrolling)
+      let ctr = [], base = 0;
+      const measure = () => { const x0 = gsap.getProperty(track, 'x'); base = track.parentNode.getBoundingClientRect().left + track.offsetLeft; ctr = vids.map(c => [c.offsetLeft + c.offsetWidth / 2, c.offsetWidth]); };
+      let cur = -1;
+      const shade = () => {
+        const sc = tlv.scrollTrigger, y = sc.scroll(), inView = y > sc.start - innerHeight * .6 && y < sc.end + innerHeight * .5;
+        if (!inView) { if (cur !== -1) { vids.forEach(c => c.querySelector('video').pause()); cur = -1; } return; }
+        const x = gsap.getProperty(track, 'x'), mid = innerWidth / 2; let best = 0, bd = 1e9;
+        vids.forEach((c, i) => { const d = Math.abs(base + x + ctr[i][0] - mid) / ctr[i][1]; if (d < bd) { bd = d; best = i; } const o = (1 - Math.min(.6, d * .45)).toFixed(2); if (c.style.opacity !== o) c.style.opacity = o; });
+        if (best !== cur) {
+          cur = best;
+          vids.forEach((c, i) => { const v = c.querySelector('video'); if (i === cur) { v.preload = 'auto'; v.muted = !c.classList.contains('loud'); v.play().catch(() => {}); } else v.pause(); });
+        }
+      };
+      const tlv = gsap.timeline({ defaults: { ease: 'sine.inOut' },
+        scrollTrigger: { trigger: '#reel', start: 'top top', end: () => '+=' + vids.length * innerHeight * .42, pin: true, scrub: .6, invalidateOnRefresh: true,
+          onRefresh: measure, onUpdate: s => gsap.set('#reelProg', { scaleX: s.progress }) } });
+      tlv.fromTo(track, { x: () => xFor(vids[0]) }, { x: () => xFor(vids[0]), duration: .2, ease: 'none' });
+      vids.forEach((c, i) => { if (i) { tlv.to(track, { x: () => xFor(c), duration: 1 }); tlv.to({}, { duration: .2 }); } });
+      gsap.ticker.add(() => ctr.length && shade());
+      measure();
       gsap.from('#phone', { y: 140, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#reel', start: 'top 70%' } });
       gsap.from('.vcard:not(.intro)', { y: 120, rotate: 3, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out',
         scrollTrigger: { trigger: '#reel', start: 'top 70%' } });
