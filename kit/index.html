@@ -112,6 +112,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scroll-hint em:after{content:"";position:absolute;inset:0;background:var(--ink);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 
+
+/* hero fold on black (the rest of the page stays light) */
+.stage{background:#0B0A0D;color:#F2F0EC}
+.stage .lbl,.stage .side p{color:rgba(242,240,236,.72)}
+.stage .side b{color:#fff}
+.stage .code .ln,.stage .dots span{background:#F2F0EC}
+.stage .hbot .ava{background:#F2F0EC;color:#0B0A0D}
+.stage .hbot .pill{background:rgba(255,255,255,.1);color:#F2F0EC}
+.stage .hbot .pill i{background:#F2F0EC;color:#0B0A0D}
+.stage .hbot .pill:hover{background:#F2F0EC;color:#0B0A0D}
+.stage .hbot .pill:hover i{background:#0B0A0D;color:#F2F0EC}
+.stage .glow{display:block;opacity:.9!important}
+.stage .sheet{color:var(--ink)}
+.stage .sheet .lbl{color:inherit}
+.dark-top .hdr .pill,.dark-top .hdr .round,.dark-top .logo{background:rgba(255,255,255,.1);color:#F2F0EC}
+.dark-top .hdr .pill i{background:#F2F0EC;color:#0B0A0D}
+.dark-top .hdr .pill.dark{background:#F2F0EC;color:#0B0A0D}
+.dark-top .hdr .round span,.dark-top .hdr .round span:before{background:#F2F0EC}
 /* sheet that rises over the hero */
 .sheet{position:absolute;left:0;right:0;top:100%;height:100%;background:var(--sheet);z-index:4;border-radius:28px 28px 0 0;will-change:transform}
 .sheet-in{padding:clamp(36px,8vh,90px) var(--pad) 0 max(40%,calc(var(--pad) + 34vh));display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
@@ -717,8 +735,10 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
   /* ---------- smooth scroll ---------- */
   const lenis = new Lenis({ lerp: .09, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
-  const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 120);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const sheetEl = document.getElementById('sheet');
+  const onScroll = () => { document.body.classList.toggle('scrolled', scrollY > 120);
+    document.body.classList.toggle('dark-top', !document.body.classList.contains('menu-open') && sheetEl.getBoundingClientRect().top > 72 && scrollY < document.getElementById('hero').offsetHeight); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll(); gsap.ticker.add(onScroll);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -843,7 +863,7 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
     const cv = $('#waveCv'), cx = cv.getContext('2d'); let last = -1;
     const fr = Array.from({ length: N }, (_, i) => { const im = new Image(); im.decoding = 'async';
       im.onload = () => { if (cv.width === 300) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; last = -1; show(cur); } };
-      im.src = `walk/w${String(i).padStart(3, '0')}.webp`; return im; });
+      im.src = `walk/w${String(i).padStart(3, '0')}.webp?v=b2`; return im; });
     let cur = 0;
     const show = p => { cur = p;
       const q = Math.min(1, p / .85);                                  // last 15% of the scroll holds the final look
@@ -864,7 +884,7 @@ a.plat{color:inherit;text-decoration:none;cursor:pointer}
     const box = $('#walker'), cv = $('#walkCv'), cx = cv.getContext('2d');
     const load = (pre, n) => Array.from({ length: n }, (_, i) => {
       const im = new Image(); im.decoding = 'async';
-      im.src = `walk/${pre}${String(i).padStart(3, '0')}.webp`;
+      im.src = `walk/${pre}${String(i).padStart(3, '0')}.webp?v=b2`;
       im.onload = () => { if (cv.width === 300) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; last = null; } };
       return im;
     });
