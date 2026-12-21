@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0613">
+<title>Prompt para criar extensões com o Claude · Lucas Flame</title>
+<meta name="description" content="Escolha uma ideia, copie o prompt e cole no Claude para criar a sua própria extensão do Google Chrome.">
+<link rel="canonical" href="https://studioflame.com.br/extensoes/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studioflame.com.br/extensoes/">
+<meta property="og:title" content="Prompt para criar extensões com o Claude">
+<meta property="og:description" content="Escolha uma ideia, copie o prompt e cole no Claude.">
+<meta property="og:image" content="https://studioflame.com.br/flamelinks/capa.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark}
+body{background:#0a0613;color:#f4f1fb;font:400 17px/1.55 Geist,system-ui,sans-serif;padding:44px 20px calc(60px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:0 auto}
+h1{font-size:clamp(32px,8.6vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.sub{color:#b9b0cf;margin-top:14px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:40px 0 14px}
+fieldset{border:0;padding:0;margin-top:36px;display:grid;gap:10px}
+legend{padding:0;margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.op{display:flex;gap:12px;align-items:center;min-height:52px;padding:12px 16px;border:1px solid #2d2342;border-radius:12px;background:#120b1f;cursor:pointer;font-weight:500}
+.op:has(:checked){border-color:#a855f7;background:#1f1136}
+.op input{accent-color:#a855f7;width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
+textarea{width:100%;min-height:96px;margin-top:10px;padding:14px 16px;border:1px solid #4a3a68;border-radius:12px;background:#120b1f;color:inherit;font:inherit;resize:vertical}
+textarea::placeholder{color:#9a8fb5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.6 Geist,system-ui,sans-serif;background:#120b1f;border:1px solid #2d2342;border-radius:12px;padding:18px;color:#ddd6ec}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:12px;font:700 17px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+#copiar{background:#7c3aed;color:#fff}
+#copiar:hover{background:#6d28d9}
+.sec{background:none;border:1px solid #4a3a68;color:#f4f1fb}
+ol{padding-left:22px;display:grid;gap:8px;color:#ddd6ec}
+code{background:#1f1433;padding:2px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
+.nota{color:#b9b0cf;font-size:15px;margin-top:28px}
+footer{margin-top:44px;color:#b9b0cf;font-size:15px}
+a{color:#d0a6ff}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Crie a sua extensão do Chrome com o Claude</h1>
+<p class="sub">Escolha uma ideia ou escreva a sua, copie o prompt e cole no Claude.</p>
+
+<fieldset>
+<legend>O que a sua extensão vai fazer?</legend>
+<label class="op"><input type="radio" name="i" value="ads" checked> Remover os anúncios do YouTube</label>
+<label class="op"><input type="radio" name="i" value="txt"> Transcrever vídeos do YouTube</label>
+<label class="op"><input type="radio" name="i" value="abas"> Organizar as abas do Chrome</label>
+<label class="op"><input type="radio" name="i" value="sua"> Outra ideia, a minha</label>
+</fieldset>
+<textarea id="sua" aria-label="Descreva a sua ideia" placeholder="Ex.: um botão que salva a página aberta em uma lista para ler depois" hidden></textarea>
+
+<h2>O seu prompt</h2>
+<pre id="prompt"></pre>
+<button class="btn" id="copiar" type="button">Copiar o prompt</button>
+<a class="btn sec" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a>
+<p id="aviso" role="status" class="nota" hidden></p>
+
+<h2>Como instalar no computador</h2>
+<ol>
+<li>Baixe o .zip que o Claude criar e descompacte a pasta.</li>
+<li>No Chrome, digite <code>chrome://extensions</code> na barra de endereço.</li>
+<li>Ligue o <strong>Modo do desenvolvedor</strong>, no canto superior direito.</li>
+<li>Clique em <strong>Carregar sem compactação</strong> e escolha a pasta.</li>
+</ol>
+<p class="nota">Se algo não funcionar, copie a mensagem de erro e peça para o Claude corrigir. A transcrição só funciona em vídeos com legenda, e o YouTube pode mudar e exigir ajustes na extensão.</p>
+<footer>Feito por Lucas Flame. <a href="https://www.instagram.com/lucasflame.ai/">@lucasflame.ai</a></footer>
+</main>
+<script>
+const IDEIAS={
+ads:"Remova os anúncios dos vídeos, da página inicial e da busca do YouTube. Se algum anúncio ainda aparecer no player, silencie, avance e pule sozinho, e depois devolva o som e a velocidade normais.",
+txt:"Com um botão, abra o painel \"Mostrar transcrição\" do vídeo do YouTube que estiver aberto, leia todas as falas e mostre o texto. Inclua a opção de mostrar os minutos, copiar, baixar em .txt e copiar já com um pedido de resumo ou de roteiro para colar no Claude.",
+abas:"Feche as abas repetidas, agrupe as outras por site com nome e cor, e tenha um botão para guardar e fechar o excesso, com a opção de reabrir depois. Nunca mexa em abas fixadas, já agrupadas ou tocando som."};
+const $=s=>document.querySelector(s),sua=$("#sua"),pre=$("#prompt"),bt=$("#copiar"),av=$("#aviso");
+const escolha=()=>$("[name=i]:checked").value;
+function montar(){
+  const e=escolha();sua.hidden=e!=="sua";
+  const ideia=e==="sua"?(sua.value.trim()||"[DESCREVA AQUI A SUA IDEIA]"):IDEIAS[e];
+  pre.textContent=`Crie uma extensão para o Google Chrome que faça o seguinte:
+
+${ideia}
+
+Regras:
+1. Use Manifest V3 e JavaScript puro, sem bibliotecas externas.
+2. Peça somente as permissões necessárias e explique cada uma em uma frase.
+3. Não colete nem envie nenhum dado meu para fora do navegador.
+4. Se tiver janela, faça um visual escuro, simples e bonito, em português.
+5. Revise o código e corrija os erros antes de me entregar.
+6. Entregue todos os arquivos em uma pasta .zip. Se não conseguir, mostre cada arquivo separado, com o nome exato.
+
+No final, me explique para iniciantes como instalar pelo endereço chrome://extensions, com o Modo do desenvolvedor e o botão "Carregar sem compactação", e como testar se funcionou.
+
+Se faltar alguma informação importante, me pergunte antes de começar.`;
+}
+document.querySelectorAll("[name=i]").forEach(r=>r.addEventListener("change",()=>{montar();if(escolha()==="sua")sua.focus()}));
+sua.addEventListener("input",montar);
+let t;
+bt.addEventListener("click",async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(pre.textContent);ok=true}
+  catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch{}if(ok)s.removeAllRanges()}
+  if(ok){bt.textContent="Prompt copiado";av.hidden=true}
+  else{av.hidden=false;av.textContent="Não consegui copiar sozinho. O texto já está selecionado: toque nele e escolha Copiar."}
+  clearTimeout(t);t=setTimeout(()=>bt.textContent="Copiar o prompt",2500);
+});
+montar();
+</script>
+</body>
+</html>
