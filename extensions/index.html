@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0613">
+<title>Prompt to build Chrome extensions with Claude · Lucas Flame</title>
+<meta name="description" content="Pick an idea, copy the prompt and paste it into Claude to build your own Google Chrome extension.">
+<link rel="canonical" href="https://studioflame.com.br/extensions/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studioflame.com.br/extensions/">
+<meta property="og:title" content="Prompt to build Chrome extensions with Claude">
+<meta property="og:description" content="Pick an idea, copy the prompt and paste it into Claude.">
+<meta property="og:image" content="https://studioflame.com.br/flamelinks/capa.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark}
+body{background:#0a0613;color:#f4f1fb;font:400 17px/1.55 Geist,system-ui,sans-serif;padding:44px 20px calc(60px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:0 auto}
+h1{font-size:clamp(32px,8.6vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.sub{color:#b9b0cf;margin-top:14px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:40px 0 14px}
+fieldset{border:0;padding:0;margin-top:36px;display:grid;gap:10px}
+legend{padding:0;margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.op{display:flex;gap:12px;align-items:center;min-height:52px;padding:12px 16px;border:1px solid #2d2342;border-radius:12px;background:#120b1f;cursor:pointer;font-weight:500}
+.op:has(:checked){border-color:#a855f7;background:#1f1136}
+.op input{accent-color:#a855f7;width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
+textarea{width:100%;min-height:96px;margin-top:10px;padding:14px 16px;border:1px solid #4a3a68;border-radius:12px;background:#120b1f;color:inherit;font:inherit;resize:vertical}
+textarea::placeholder{color:#9a8fb5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.6 Geist,system-ui,sans-serif;background:#120b1f;border:1px solid #2d2342;border-radius:12px;padding:18px;color:#ddd6ec}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:12px;font:700 17px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+#copiar{background:#7c3aed;color:#fff}
+#copiar:hover{background:#6d28d9}
+.sec{background:none;border:1px solid #4a3a68;color:#f4f1fb}
+ol{padding-left:22px;display:grid;gap:8px;color:#ddd6ec}
+code{background:#1f1433;padding:2px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
+.nota{color:#b9b0cf;font-size:15px;margin-top:28px}
+footer{margin-top:44px;color:#b9b0cf;font-size:15px}
+a{color:#d0a6ff}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Build your own Chrome extension with Claude</h1>
+<p class="sub">Pick an idea or write your own, copy the prompt and paste it into Claude.</p>
+
+<fieldset>
+<legend>What will your extension do?</legend>
+<label class="op"><input type="radio" name="i" value="ads" checked> Remove the ads from YouTube</label>
+<label class="op"><input type="radio" name="i" value="txt"> Transcribe YouTube videos</label>
+<label class="op"><input type="radio" name="i" value="abas"> Organize my Chrome tabs</label>
+<label class="op"><input type="radio" name="i" value="sua"> Something else, my own idea</label>
+</fieldset>
+<textarea id="sua" aria-label="Describe your idea" placeholder="E.g. a button that saves the open page to a read-later list" hidden></textarea>
+
+<h2>Your prompt</h2>
+<pre id="prompt"></pre>
+<button class="btn" id="copiar" type="button">Copy the prompt</button>
+<a class="btn sec" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+<p id="aviso" role="status" class="nota" hidden></p>
+
+<h2>How to install it on your computer</h2>
+<ol>
+<li>Download the .zip that Claude creates and unzip the folder.</li>
+<li>In Chrome, type <code>chrome://extensions</code> in the address bar.</li>
+<li>Turn on <strong>Developer mode</strong> in the top right corner.</li>
+<li>Click <strong>Load unpacked</strong> and choose the folder.</li>
+</ol>
+<p class="nota">If something doesn't work, copy the error message and ask Claude to fix it. Transcription only works on videos with captions, and YouTube can change, so the extension may need updates.</p>
+<footer>Made by Lucas Flame. <a href="https://www.instagram.com/lucasflame.en/">@lucasflame.en</a></footer>
+</main>
+<script>
+const IDEIAS={
+ads:"Remove the ads from YouTube videos, the home page and search. If an ad still shows up in the player, mute it, fast-forward it and skip it automatically, then restore the normal sound and speed.",
+txt:"With one button, open the \"Show transcript\" panel of the YouTube video that is open, read every line and show the text. Include options to show timestamps, copy, download as .txt, and copy with a ready-made request for a summary or a script to paste into Claude.",
+abas:"Close duplicate tabs, group the others by site with a name and a color, and add a button to save and close the extra ones, with an option to reopen them later. Never touch tabs that are pinned, already grouped or playing sound."};
+const $=s=>document.querySelector(s),sua=$("#sua"),pre=$("#prompt"),bt=$("#copiar"),av=$("#aviso");
+const escolha=()=>$("[name=i]:checked").value;
+function montar(){
+  const e=escolha();sua.hidden=e!=="sua";
+  const ideia=e==="sua"?(sua.value.trim()||"[DESCRIBE YOUR IDEA HERE]"):IDEIAS[e];
+  pre.textContent=`Build a Google Chrome extension that does the following:
+
+${ideia}
+
+Rules:
+1. Use Manifest V3 and plain JavaScript, with no external libraries.
+2. Ask only for the permissions it needs and explain each one in a sentence.
+3. Do not collect any of my data or send it outside the browser.
+4. If it has a popup, make it dark, simple and good-looking, in English.
+5. Review the code and fix any errors before you hand it over.
+6. Deliver all the files in a .zip folder. If you can't, show each file separately, with its exact name.
+
+At the end, explain for beginners how to install it at chrome://extensions, using Developer mode and the "Load unpacked" button, and how to check that it works.
+
+If any important information is missing, ask me before you start.`;
+}
+document.querySelectorAll("[name=i]").forEach(r=>r.addEventListener("change",()=>{montar();if(escolha()==="sua")sua.focus()}));
+sua.addEventListener("input",montar);
+let t;
+bt.addEventListener("click",async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(pre.textContent);ok=true}
+  catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch{}if(ok)s.removeAllRanges()}
+  if(ok){bt.textContent="Prompt copied";av.hidden=true}
+  else{av.hidden=false;av.textContent="I couldn't copy it automatically. The text is already selected: tap it and choose Copy."}
+  clearTimeout(t);t=setTimeout(()=>bt.textContent="Copy the prompt",2500);
+});
+montar();
+</script>
+</body>
+</html>
